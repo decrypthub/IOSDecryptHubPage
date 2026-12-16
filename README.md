@@ -132,3 +132,9 @@ npx wrangler deploy
 
 - Rootless 和 RootHide 使用现有签名 APT 源与双机验收的完整 deb。
 - Manager 保存设备会话摘要，支持结束确认与退出后读取。使用 idh-cli 0.8.0 可读取已授权会话。[GitHub Release](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v1.28.52)
+
+## v2.0.0 越狱版与 idh-cli 2.0.0 正式发布（2026-12-16）
+
+- [GitHub Release](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.0) 与签名 APT 源同步发布 Rootless / RootHide 2.0.0 完整 deb（保留原信任公钥、包 ID 与历史版本包；`releases/latest` 继续保留给旧单引擎更新器兼容）。
+- 配套电脑端 `ios-decrypt-hub 2.0.0` 同步发布至 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.0/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.0)，聚焦面向 AI Agent 的标准 MCP 与 CLI 网关。
+- 巨魔版继续独立维护于 `IOSDecryptHubTrollStore` v1.27.6。

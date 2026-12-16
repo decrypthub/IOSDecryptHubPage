@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 1.28.52\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v1.28.52)\n\nManager 可在目标退出后查看已保存的会话摘要。主动结束时服务核对最终序号和摘要计数。"
+          "markdown": "## IOSDecryptHub 2.0.0\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.0)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：设备侧提供独立 `idh.device/1` 领域能力接口、静态轻量 Loader 与 Mach 认证 IPC；配合电脑端 `idh-cli 2.0.0` 将 80+ 项取证与逆向分析能力直接交给 AI Agent。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "1.28.52"
+          "text": "2.0.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -26,7 +26,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "最低系统",
-          "text": "iOS 14.0"
+          "text": "iOS 15.0"
         }
       ]
     }
