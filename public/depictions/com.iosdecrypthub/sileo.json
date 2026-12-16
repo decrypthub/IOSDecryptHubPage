@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.0\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.0)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：设备侧提供独立 `idh.device/1` 领域能力接口、静态轻量 Loader 与 Mach 认证 IPC；配合电脑端 `idh-cli 2.0.0` 将 80+ 项取证与逆向分析能力直接交给 AI Agent。"
+          "markdown": "## IOSDecryptHub 2.0.1\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.1)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.1 优化干净卸载流程（自动停止双守护进程、移除桌面残留图标与临时缓存，`purge` 彻底清净），新增 Manager 首页更新红点与一键添加官方越狱源入口。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.0.0"
+          "text": "2.0.1"
         },
         {
           "class": "DepictionTableTextView",

@@ -138,3 +138,8 @@ npx wrangler deploy
 - [GitHub Release](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.0) 与签名 APT 源同步发布 Rootless / RootHide 2.0.0 完整 deb（保留原信任公钥、包 ID 与历史版本包；`releases/latest` 继续保留给旧单引擎更新器兼容）。
 - 配套电脑端 `ios-decrypt-hub 2.0.0` 同步发布至 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.0/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.0)，聚焦面向 AI Agent 的标准 MCP 与 CLI 网关。
 - 巨魔版继续独立维护于 `IOSDecryptHubTrollStore` v1.27.6。
+
+## v2.0.1 越狱版与 idh-cli 2.0.1 优化发布（2026-12-16）
+
+- 手机端 [v2.0.1](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.1) 优化 `prerm`/`postrm` 干净卸载（按服务名停双 daemon、卸载即时 `uicache -u` 清除桌面图标、清理缓存与日志，`purge` 全清），新增 Manager 首页更新红点与一键加源入口；官网首页与文档页同步增加 Sileo / Zebra 一键加源按钮。
+- 电脑端 `ios-decrypt-hub 2.0.1` 同步发布 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.1/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.1)，新增 `idh doctor`、7 套内置/热更新 AI 逆向技能与 5 分钟指南。

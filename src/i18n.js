@@ -12,6 +12,8 @@ export const DICT = {
     'repo.trollstore.releases': '巨魔版下载',
     'repo.jailbreak': '越狱版源码',
     'repo.jailbreak.releases': '越狱版下载',
+    'repo.add.sileo': '一键添加到 Sileo',
+    'repo.add.zebra': '添加到 Zebra',
     'lang.switch': 'EN',
     'lang.label': 'English',
 
@@ -173,6 +175,8 @@ export const DICT = {
     'repo.trollstore.releases': 'TrollStore releases',
     'repo.jailbreak': 'Jailbreak source',
     'repo.jailbreak.releases': 'Jailbreak releases',
+    'repo.add.sileo': 'Add to Sileo',
+    'repo.add.zebra': 'Add to Zebra',
     'lang.switch': '中',
     'lang.label': '中文',
 
