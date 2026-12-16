@@ -6,12 +6,12 @@ Codename: ios
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: IOSDecryptHub - iOS Runtime Security Analysis Tool
-Date: Wed, 16 Dec 2026 12:41:22 UTC
+Date: Wed, 16 Dec 2026 12:47:19 UTC
 MD5Sum:
- c33c3c0d754c936107f1c6975a1ccba4 10176 Packages
- 5eeb8685c00373e1b7fff9d4cb4471b1 1878 Packages.gz
- 4f480cc3f97edd8155a56b3fe825f233 2075 Packages.bz2
+ 8fd50e31b2dd9eadfee78d7e0482d663 12009 Packages
+ 99613715e0d0a78a6fe23b1653dccf0a 2116 Packages.gz
+ 4575ecb15a4f77a1d5a013e6c6ff02db 2316 Packages.bz2
 SHA256:
- 92c938264e05225c23ca5e76deaf8598776a5d5554278435d5d3527b0dba2d14 10176 Packages
- 634a21d6cec9c2693a6454a96f82c9e8d190148d90377db6dbc8824723f71d80 1878 Packages.gz
- 290a9c3931314f571663edf3c188021e51e527d710f5a29b5a312569c0933785 2075 Packages.bz2
+ 36a07662b77404f96da52e79dbd282b94aa92ce0989fe3842426d71e64565c9e 12009 Packages
+ 35fbc3684579cf09f7dd20e4a18b6d3e2af0cb8fbfe7087e174bcfa04916262b 2116 Packages.gz
+ 7b09126622e75316874976f7274c7f8dc7fbb70bd7c47ee652e31bbf6788dc16 2316 Packages.bz2

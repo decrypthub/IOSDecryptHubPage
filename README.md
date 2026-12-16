@@ -139,7 +139,7 @@ npx wrangler deploy
 - 配套电脑端 `ios-decrypt-hub 2.0.0` 同步发布至 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.0/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.0)，聚焦面向 AI Agent 的标准 MCP 与 CLI 网关。
 - 巨魔版继续独立维护于 `IOSDecryptHubTrollStore` v1.27.6。
 
-## v2.0.1 越狱版与 idh-cli 2.0.1 优化发布（2026-12-16）
+## v2.0.2 越狱版与 idh-cli 2.0.1 优化发布（2026-12-16）
 
-- 手机端 [v2.0.1](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.1) 优化 `prerm`/`postrm` 干净卸载（按服务名停双 daemon、卸载即时 `uicache -u` 清除桌面图标、清理缓存与日志，`purge` 全清），新增 Manager 首页更新红点与一键加源入口；官网首页与文档页同步增加 Sileo / Zebra 一键加源按钮。
+- 手机端 [v2.0.2](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.2) 加固安装/升级/卸载全生命周期（`postinst` 双服务重启重试与旧 Manager 清理、`prerm` 删 `.app` 前 `uicache -u`、`postrm` 全量日志/锁/缓存清理与 `purge` 全清、正确写入 `X-IDH-Source-Commit`），保留 Manager 更新红点与一键加源；官网首页与文档页同步 Sileo / Zebra 一键加源按钮。
 - 电脑端 `ios-decrypt-hub 2.0.1` 同步发布 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.1/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.1)，新增 `idh doctor`、7 套内置/热更新 AI 逆向技能与 5 分钟指南。
