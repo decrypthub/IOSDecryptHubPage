@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.2\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.2)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.2 加固安装/升级/卸载全生命周期（launchctl 异步重启重试、仅刷新旧 Manager 进程、卸载前注销桌面图标防幽灵图标、`purge` 全量清零），并内置 Manager 更新红点与一键加源入口。"
+          "markdown": "## IOSDecryptHub 2.0.3\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.3)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.3 加固安装/升级/卸载全生命周期（launchctl 异步重启重试、仅刷新旧 Manager 进程、卸载前注销桌面图标防幽灵图标、`purge` 全量清零），并内置 Manager 更新红点与一键加源入口。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.0.2"
+          "text": "2.0.3"
         },
         {
           "class": "DepictionTableTextView",
