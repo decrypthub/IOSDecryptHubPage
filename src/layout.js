@@ -96,10 +96,6 @@ export function renderChrome(active) {
               <span class="nav__mark" aria-hidden="true">${BRAND_SVG}</span>
               <span class="nav__word">IOSDecrypt<b>Hub</b></span>
             </a>
-            <span class="nav__sep" aria-hidden="true">/</span>
-            <a class="nav__parent" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer" title="${t('nav.mainSiteHint')}">
-              <span>DecryptHub</span>${ICON_EXT}
-            </a>
           </div>
 
           <nav class="nav__links" aria-label="navigation">

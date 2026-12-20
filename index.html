@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="IOSDecryptHub — 面向 AI Agent 的 iOS 运行时取证与逆向分析平台。通过 idh 2.0 MCP 网关将 93 项设备与进程级能力接入 Claude Code、Codex 与自定义 Agent。"
+      content="IOSDecryptHub — 面向 AI Agent 的 iOS 运行时逆向工具。越狱引擎 + idh 2.0 MCP 网关，连上即分析。"
     />
     <meta name="theme-color" content="#ffffff" />
-    <title>IOSDecryptHub · 面向 AI Agent 的 iOS 运行时逆向平台</title>
+    <title>IOSDecryptHub · DecryptHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,286 +33,244 @@
     <header class="site-header" id="nav"></header>
 
     <main id="top" class="landing">
-      <!-- ================= 01 · HERO COVER ================= -->
-      <section class="hero">
+      <!-- ================= 01 · COVER ================= -->
+      <section class="hero" aria-labelledby="cover-title">
         <div class="hero__copy">
-          <div class="hero__badge">
-            <span class="hero__dot" aria-hidden="true"></span>
-            <span>IOSDecryptHub</span>
-            <a data-jailbreak-release href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer" data-jailbreak-title="hero.badge.ver">v2.0.4</a>
-            <span>·</span>
-            <a href="https://pypi.org/project/ios-decrypt-hub/" target="_blank" rel="noopener noreferrer">idh-cli 2.0.2</a>
-          </div>
-
-          <h1 class="hero__title" data-i18n="hero.title">把 iOS 运行时，
-交给你的 Agent。</h1>
-
-          <p class="hero__premise" data-i18n="hero.premise">
-            设备安装运行时引擎，电脑运行 idh 2.0 网关。93 项设备与进程级能力经标准 MCP 直接接入 Claude Code、Codex 或任意 Agent，从抓包、密钥、动态 Hook 到反汇编一次闭环。
-          </p>
-
-          <div class="hero__cmd" aria-label="安装 idh 命令">
-            <span class="hero__cmd-prompt">$</span>
-            <code>pip install ios-decrypt-hub</code>
-            <button
-              type="button"
-              class="install-copy"
-              data-copy="pip install ios-decrypt-hub"
-              aria-label="复制安装命令"
-              title="复制安装命令"
-            >
-              <svg class="install-copy__icon install-copy__icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
-              <svg class="install-copy__icon install-copy__icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-              <span class="sr-only" aria-live="polite"></span>
-            </button>
-          </div>
-
+          <h1 id="cover-title" class="hero__title" data-i18n="hero.title">把 iOS 运行时
+交给 Agent</h1>
+          <p class="hero__premise" data-i18n="hero.premise">手机装引擎，电脑接 MCP，连上即分析。</p>
           <div class="hero__actions">
             <a class="btn-primary" href="#install">
-              <span data-i18n="hero.cta.primary">开始接入 Agent</span>
+              <span data-i18n="hero.cta.primary">立即接入</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a class="btn-secondary" href="/docs.html" data-i18n="hero.cta.docs">5 分钟文档</a>
-            <a class="btn-secondary" href="https://decrypthub.com/" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta.community">DecryptHub 官网 ↗</a>
+            <a class="btn-secondary" href="https://decrypthub.com/" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta.community">DecryptHub 官网</a>
           </div>
         </div>
 
-        <figure class="hero__stage">
-          <div class="hero-diagram">
-            <div class="hero-diagram__bar">
-              <strong>AGENT PIPELINE</strong>
-              <span>stdio MCP → idh.device/1 → Mach IPC</span>
-            </div>
-            <svg class="hero-diagram__svg" viewBox="0 0 540 310" role="img" aria-label="AI Agent to idh 2.0 MCP to iPhone Runtime Engine">
-              <!-- Subtle drafting grid lines -->
-              <line class="artRule" x1="28" y1="74" x2="512" y2="74" />
-              <line class="artRule" x1="28" y1="236" x2="512" y2="236" />
+        <!-- Frameless monochrome paper-fold geometric illustration (zero text inside) -->
+        <figure class="hero__stage" aria-hidden="true">
+          <svg class="cover-art" viewBox="0 0 640 460" focusable="false">
+            <!-- Base archive plane -->
+            <path class="artFold" d="M74 316 296 244l270 86v42L296 444 74 358Z" />
+            <path class="artSheet" d="M74 316 296 244l270 86-270 72Z" />
+            <path class="artRule" d="M138 318 296 268l194 62-194 52Z" />
 
-              <!-- Node 1: AI Agent -->
-              <path class="artSheet" d="M36 96h126l14 14v98H36Z" />
-              <path class="artFold" d="M162 96v14h14Z" />
-              <text class="artLabel" x="52" y="126">AI AGENT</text>
-              <text class="artSub" x="52" y="148">Claude Code / Codex</text>
-              <text class="artSub" x="52" y="166">7 RE Skills · MCP</text>
-              <line class="artRule" x1="52" y1="184" x2="152" y2="184" />
-              <text class="artSub" x="52" y="199">idh_call_operation</text>
+            <!-- Left tilted sheet: iOS device silhouette -->
+            <g transform="translate(106 86)">
+              <rect class="artFold" x="14" y="14" width="146" height="224" rx="22" />
+              <rect class="artSheet" x="0" y="0" width="146" height="224" rx="22" />
+              <line class="artRule" x1="54" y1="18" x2="92" y2="18" />
+              <rect class="artRule" x="20" y="42" width="106" height="44" rx="6" />
+              <line class="artRule" x1="22" y1="110" x2="112" y2="110" />
+              <line class="artRule" x1="22" y1="128" x2="94" y2="128" />
+              <line class="artRule" x1="22" y1="146" x2="120" y2="146" />
+              <circle class="artNode" cx="73" cy="186" r="10" />
+              <circle class="artBlock" cx="73" cy="186" r="3.5" />
+            </g>
 
-              <!-- Node 2: idh 2.0 Gateway -->
-              <path class="artSheet" d="M210 96h120l14 14v98H210Z" />
-              <path class="artFold" d="M330 96v14h14Z" />
-              <text class="artLabel" x="226" y="126">IDH 2.0 CLI</text>
-              <text class="artSub" x="226" y="148">stdio MCP Gateway</text>
-              <text class="artSub" x="226" y="166">USB / Explicit LAN</text>
-              <line class="artRule" x1="226" y1="184" x2="322" y2="184" />
-              <text class="artSub" x="226" y="199">idh doctor · skills</text>
+            <!-- Right floating paper layers: Agent analysis stack -->
+            <g transform="translate(352 62)">
+              <path class="artFold" d="M18 32 184 10l34 28-14 150-164 26Z" />
+              <path class="artSheet" d="M0 18 168 0l32 26-10 148-166 24Z" />
+              <path class="artFold" d="M168 0 172 30 200 26Z" />
+              <line class="artRule" x1="30" y1="54" x2="126" y2="44" />
+              <line class="artRule" x1="32" y1="74" x2="108" y2="66" />
+              <line class="artRule" x1="34" y1="94" x2="142" y2="82" />
+              <path class="artTrace" d="M40 134l34-6 24-22 48-6m-48 6 24 28 32-5" />
+              <circle class="artNode" cx="40" cy="134" r="5" />
+              <circle class="artNode" cx="98" cy="106" r="5" />
+              <circle class="artNode" cx="146" cy="100" r="5" />
+              <circle class="artBlock" cx="154" cy="129" r="6" />
+            </g>
 
-              <!-- Node 3: iPhone Runtime -->
-              <path class="artSheet" d="M378 96h132v112H378Z" />
-              <path class="artFold" d="M378 96h132v16H378Z" />
-              <text class="artLabel" x="392" y="133">iOS ENGINE</text>
-              <text class="artSub" x="392" y="152">idhjd + Agent dylib</text>
-              <text class="artSub" x="392" y="169">Hook · Crypto · Dump</text>
-              <line class="artRule" x1="392" y1="183" x2="496" y2="183" />
-              <text class="artSub" x="392" y="198">Capstone · QBDI</text>
-
-              <!-- Three-node method trace (decrypthub.com visual signature) -->
-              <path class="artTrace" d="M176 152h34M344 152h34" />
-              <circle class="artNode" cx="176" cy="152" r="4.5" />
-              <circle class="artNode" cx="210" cy="152" r="4.5" />
-              <circle class="artNode" cx="344" cy="152" r="4.5" />
-              <circle class="artBlock" cx="378" cy="152" r="5" />
-
-              <!-- Bottom return trace -->
-              <path class="artTrace" d="M441 208v42H106v-42" />
-              <circle class="artNode" cx="441" cy="250" r="4" />
-              <circle class="artNode" cx="272" cy="250" r="4" />
-              <circle class="artBlock" cx="106" cy="250" r="4.5" />
-              <text class="artSub" x="190" y="274">Structured Evidence → Verified Script</text>
-            </svg>
-            <div class="hero-diagram__stats">
-              <div class="hero-diagram__stat">
-                <strong>93</strong>
-                <span data-i18n="hero.stat.caps">设备 + 进程能力</span>
-              </div>
-              <div class="hero-diagram__stat">
-                <strong>7</strong>
-                <span data-i18n="hero.stat.skills">内置逆向 Skill</span>
-              </div>
-              <div class="hero-diagram__stat">
-                <strong>iOS 15+</strong>
-                <span data-i18n="hero.stat.jb">Rootless / RootHide</span>
-              </div>
-            </div>
-          </div>
+            <!-- Connecting three-node MCP bridge -->
+            <path class="artTrace" d="M252 198h104" />
+            <circle class="artNode" cx="252" cy="198" r="5.5" />
+            <circle class="artNode" cx="304" cy="198" r="5.5" />
+            <circle class="artBlock" cx="356" cy="198" r="6" />
+          </svg>
         </figure>
       </section>
 
-      <!-- ================= 02 · DIRECTORY / INSTALL ================= -->
-      <section class="section-block" id="install">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="install.kicker">INSTALL · 安装与接入</span>
-            <h2 data-i18n="install.title">一端装引擎，一端接 Agent</h2>
-          </div>
-          <a class="btn-secondary" href="https://github.com/decrypthub/idh-cli/blob/main/QUICKSTART.md" target="_blank" rel="noopener noreferrer" data-i18n="install.quickstart">5 分钟实战指南 ↗</a>
-        </div>
-
-        <ul class="areaList reveal">
-          <!-- Left dark ink plate: Desktop idh 2.0 MCP Gateway -->
-          <li class="areaCell areaCell--feature">
-            <div>
-              <span class="areaCell__kicker">DESKTOP · PYTHON 3.10+ · MCP & CLI</span>
-              <h3 class="areaCell__title" data-i18n="install.cli.title">idh 2.0 电脑端网关</h3>
-              <p class="areaCell__desc" data-i18n="install.cli.desc">
-                专供桌面 AI Agent 的零依赖标准 MCP 与命令行网关。支持 USB / 显式 LAN 连接、进程代际校验、崩溃感知与 7 套热更新逆向 Skill。
-              </p>
-
-              <div class="cmd-stack">
-                <div class="cmd-stack__head">
-                  <span>quickstart · v2.0.2</span>
-                  <button
-                    type="button"
-                    class="install-copy"
-                    data-copy="pip install -U ios-decrypt-hub && idh connect usb && idh doctor"
-                    aria-label="复制快速启动命令"
-                    title="复制快速启动命令"
-                  >
-                    <svg class="install-copy__icon install-copy__icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
-                    <svg class="install-copy__icon install-copy__icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-                    <span class="sr-only" aria-live="polite"></span>
-                  </button>
+      <!-- ================= 02 · DIRECTORY ================= -->
+      <section class="directory" id="install" aria-labelledby="install-title">
+        <h2 id="install-title" data-i18n="install.title">立即接入</h2>
+        <ul class="areaList">
+          <!-- Left dark ink anchor card: idh 2.0 -->
+          <li class="areaItem areaItem--feature">
+            <div class="areaCard areaCard--feature">
+              <div class="areaCard__head">
+                <div class="areaCopy">
+                  <strong>idh 2.0</strong>
+                  <span data-i18n="install.cli.short">AI Agent MCP 网关 · v2.0.2</span>
                 </div>
-                <pre class="cmd-stack__pre">$ pip install -U ios-decrypt-hub
-$ idh connect usb
-$ idh doctor
-$ idh mcp</pre>
+                <a class="areaArrowBtn" href="https://pypi.org/project/ios-decrypt-hub/" target="_blank" rel="noopener noreferrer" aria-label="PyPI">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
               </div>
-            </div>
 
-            <div class="action-links">
-              <a class="action-pill" href="https://pypi.org/project/ios-decrypt-hub/" target="_blank" rel="noopener noreferrer">PyPI 2.0.2 ↗</a>
-              <a class="action-pill action-pill--ghost" href="https://github.com/decrypthub/idh-cli" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a class="action-text" href="/docs.html#install" data-i18n="install.cli.more">配置 Claude Code / Codex</a>
-            </div>
-          </li>
+              <!-- Subtle paper-fold monochrome art inside feature card -->
+              <svg class="featureArt" viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+                <path class="artFold" d="M44 126 172 90l112 38v30l-112 30-128-36Z" />
+                <path class="artSheet" d="M44 126 172 90l112 38-112 32Z" />
+                <path class="artSheet" d="M114 26 236 14l26 20-8 78-110 22Z" />
+                <path class="artFold" d="M236 14l3 24 23-4Z" />
+                <path class="artTrace" d="M140 82l26-6 18-16 40-5" />
+                <circle class="artNode" cx="140" cy="82" r="4" />
+                <circle class="artNode" cx="184" cy="60" r="4" />
+                <circle class="artBlock" cx="224" cy="55" r="5" />
+              </svg>
 
-          <!-- Right row 1: Jailbreak v2.0.4 (Primary iPhone route) -->
-          <li class="areaCell">
-            <div>
-              <span class="areaCell__kicker">01 · JAILBREAK · iOS 15.0+ · ROOTLESS / ROOTHIDE</span>
-              <h3 class="areaCell__title" data-jailbreak-title="hero.src.title">越狱版 v2.0.4</h3>
-              <p class="areaCell__desc" data-i18n="install.jb.desc">
-                含轻量 Loader、常驻服务 idhjd、完整分析引擎与原生 Paper 管理器。添加官方签名源或直接下载对应架构 deb。
-              </p>
-            </div>
-            <div>
-              <div class="cmd-inline">
-                <span class="cmd-inline__tag" data-i18n="hero.src.prompt">APT 源</span>
-                <code>https://ios.decrypthub.com/</code>
+              <div class="featureCmd">
+                <code>pip install ios-decrypt-hub</code>
                 <button
                   type="button"
                   class="install-copy"
-                  data-copy="https://ios.decrypthub.com/"
-                  aria-label="复制插件源"
-                  title="复制插件源"
+                  data-copy="pip install ios-decrypt-hub"
+                  aria-label="复制安装命令"
+                  title="复制安装命令"
                 >
                   <svg class="install-copy__icon install-copy__icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
                   <svg class="install-copy__icon install-copy__icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
                   <span class="sr-only" aria-live="polite"></span>
                 </button>
               </div>
-              <div class="action-links" style="margin-top: 0.7rem;">
-                <a class="action-pill" href="sileo://source/https://ios.decrypthub.com/" data-i18n="repo.add.sileo">一键添加到 Sileo</a>
-                <a class="action-pill action-pill--ghost" href="zbra://sources/add/https://ios.decrypthub.com/" data-i18n="repo.add.zebra">添加到 Zebra</a>
-                <a class="action-text" data-jailbreak-download="rootless" href="/debs/com.iosdecrypthub_2.0.4_rootless.deb" download>Rootless deb</a>
-                <a class="action-text" data-jailbreak-download="roothide" href="/debs/com.iosdecrypthub_2.0.4_roothide.deb" download>RootHide deb</a>
-                <a class="action-text" data-jailbreak-release href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer" data-i18n="release.notes">发布说明</a>
+            </div>
+          </li>
+
+          <!-- Right row 1: Jailbreak v2.0.4 -->
+          <li class="areaItem">
+            <div class="areaCard areaCard--row">
+              <div class="areaCopy">
+                <strong data-jailbreak-title="hero.src.title">越狱版 v2.0.4</strong>
+                <span data-i18n="install.jb.short">iOS 15+ · Rootless / RootHide</span>
+                <div class="mini-actions">
+                  <a class="mini-pill" href="sileo://source/https://ios.decrypthub.com/">Sileo</a>
+                  <a class="mini-pill mini-pill--ghost" href="zbra://sources/add/https://ios.decrypthub.com/">Zebra</a>
+                  <a class="mini-link" data-jailbreak-download="rootless" href="/debs/com.iosdecrypthub_2.0.4_rootless.deb" download>Rootless</a>
+                  <a class="mini-link" data-jailbreak-download="roothide" href="/debs/com.iosdecrypthub_2.0.4_roothide.deb" download>RootHide</a>
+                  <button
+                    type="button"
+                    class="install-copy install-copy--sm"
+                    data-copy="https://ios.decrypthub.com/"
+                    aria-label="复制源地址"
+                    title="https://ios.decrypthub.com/"
+                  >
+                    <svg class="install-copy__icon install-copy__icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+                    <svg class="install-copy__icon install-copy__icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                    <span class="sr-only" aria-live="polite"></span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </li>
-
-          <!-- Right row 2: 7 Built-in AI Skills & Doctor -->
-          <li class="areaCell">
-            <div>
-              <span class="areaCell__kicker">02 · AGENT SKILLS & DIAGNOSTICS</span>
-              <h3 class="areaCell__title" data-i18n="install.skills.title">7 套内置逆向 Skill + idh doctor</h3>
-              <p class="areaCell__desc" data-i18n="install.skills.desc">
-                覆盖加解密溯源、静态加密库、动态 Hook/Trace、脱壳与 xref、Keychain 取证、自研网络栈与异步因果链，支持 6 小时热更新与只读体检。
-              </p>
-            </div>
-            <div class="action-links">
-              <a class="action-text" href="/docs.html#mcp" data-i18n="install.skills.mcp">浏览 MCP 工具参考 →</a>
-              <a class="action-text" href="https://decrypthub.com/developer/skill" target="_blank" rel="noopener noreferrer" data-i18n="install.skills.hub">DecryptHub 技能开放平台 ↗</a>
-            </div>
-          </li>
-
-          <!-- Right row 3: TrollStore Independent Edition -->
-          <li class="areaCell hero-command--download">
-            <div>
-              <span class="areaCell__kicker">03 · TROLLSTORE · iOS 14.0+ · ARM64</span>
-              <h3 class="areaCell__title" data-i18n="hero.dl.title">巨魔独立版 v1.27.6</h3>
-              <p class="areaCell__desc" data-i18n="install.ts.desc">
-                免越狱独立维护路线，适合使用 TrollStore 注入器的设备直接加载单文件 dylib。
-              </p>
-            </div>
-            <div class="cmd-inline">
-              <span class="cmd-inline__tag">dylib</span>
-              <code>decrypt_helper-1.27.6.dylib</code>
-              <a
-                class="install-copy install-copy--download"
-                href="/dylibs/decrypt_helper-1.27.6.dylib"
-                download="decrypt_helper-1.27.6.dylib"
-                aria-label="下载 dylib v1.27.6"
-                title="SHA-256: 934bed7ac5515d5bec5902725f156dd1e228f954e9a9c43b135c984b1ec64578"
-              >
-                <svg class="install-copy__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <svg class="rowArt" viewBox="0 0 120 90" aria-hidden="true">
+                <rect class="artFold" x="42" y="14" width="44" height="68" rx="9" />
+                <rect class="artSheet" x="34" y="8" width="44" height="68" rx="9" />
+                <line class="artRule" x1="48" y1="16" x2="64" y2="16" />
+                <circle class="artBlock" cx="56" cy="56" r="4" />
+              </svg>
+              <a class="rowArrow" data-jailbreak-release href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer" aria-label="发布说明">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
               </a>
             </div>
+          </li>
+
+          <!-- Right row 2: Docs & Capabilities -->
+          <li class="areaItem">
+            <a class="areaCard areaCard--row areaCard--link" href="/docs.html">
+              <div class="areaCopy">
+                <strong data-i18n="install.docs.title">文档与能力</strong>
+                <span data-i18n="install.docs.short">93 项 MCP 能力 · 7 套逆向 Skill</span>
+              </div>
+              <svg class="rowArt" viewBox="0 0 120 90" aria-hidden="true">
+                <path class="artFold" d="M26 22h56l14 14v40H26Z" />
+                <path class="artSheet" d="M20 14h56l14 14v40H20Z" />
+                <path class="artFold" d="M76 14v14h14Z" />
+                <path class="artTrace" d="M34 46h16l10-10h16" />
+                <circle class="artNode" cx="34" cy="46" r="3" />
+                <circle class="artBlock" cx="76" cy="36" r="3.5" />
+              </svg>
+              <span class="rowArrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </li>
+
+          <!-- Right row 3: TrollStore Edition -->
+          <li class="areaItem hero-command--download">
+            <a
+              class="areaCard areaCard--row areaCard--link install-copy--download"
+              href="/dylibs/decrypt_helper-1.27.6.dylib"
+              download="decrypt_helper-1.27.6.dylib"
+              title="SHA-256: 934bed7ac5515d5bec5902725f156dd1e228f954e9a9c43b135c984b1ec64578"
+            >
+              <div class="areaCopy">
+                <strong class="ts-title" data-i18n="hero.dl.title">巨魔版 v1.27.6</strong>
+                <span data-i18n="install.ts.short">iOS 14+ · 单文件 dylib</span>
+              </div>
+              <svg class="rowArt" viewBox="0 0 120 90" aria-hidden="true">
+                <path class="artSheet" d="M24 26l36-12 36 12v34L60 72 24 60Z" />
+                <path class="artFold" d="M60 38l36-12v34L60 72Z" />
+                <path class="artRule" d="M24 26l36 12 36-12" />
+              </svg>
+              <span class="rowArrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+              </span>
+            </a>
           </li>
         </ul>
       </section>
 
-      <!-- ================= 03 · AGENT MCP SESSION REPLAY ================= -->
-      <section class="section-block" id="agent">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="home.agent.kicker">AGENT · MCP WORKFLOW</span>
-            <h2 data-i18n="home.agent.title">把全部取证与逆向能力交给 AI Agent</h2>
-            <p data-i18n="home.agent.lead">
-              手机端暴露运行时取证与逆向领域能力，电脑端 idh 2.0 收敛为专供 AI Agent 的标准 MCP 与命令行网关——先对齐流量、密钥与调用栈，再动态 Hook、Trace、反汇编并产出可复用脚本。
-            </p>
-          </div>
+      <!-- ================= 03 · STORY (exact decrypthub.com .story) ================= -->
+      <section class="story" aria-labelledby="story-title">
+        <div class="story__copy">
+          <h2 id="story-title" data-i18n="story.title">从注入到脚本，
+全程交给 Agent</h2>
+          <ol class="storySteps">
+            <li data-i18n="story.s1">注入引擎</li>
+            <li aria-hidden="true">→</li>
+            <li data-i18n="story.s2">实时捕获</li>
+            <li aria-hidden="true">→</li>
+            <li data-i18n="story.s3">Agent 还原</li>
+          </ol>
         </div>
-        <div class="agent-term reveal" id="agent-term" aria-hidden="true"></div>
+
+        <figure class="storyBoard" aria-hidden="true">
+          <!-- Step 1: Inject -->
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <rect class="artFold" x="34" y="18" width="52" height="68" rx="10" />
+            <rect class="artSheet" x="28" y="12" width="52" height="68" rx="10" />
+            <circle class="artNode" cx="54" cy="46" r="10" />
+            <circle class="artBlock" cx="54" cy="46" r="3.5" />
+          </svg>
+          <!-- Step 2: Capture -->
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path class="artSheet" d="M18 22h84v56H18Z" />
+            <path class="artTrace" d="M28 60l18-16 18 10 28-24" />
+            <circle class="artNode" cx="28" cy="60" r="3.5" />
+            <circle class="artNode" cx="64" cy="54" r="3.5" />
+            <circle class="artBlock" cx="92" cy="30" r="4" />
+          </svg>
+          <!-- Step 3: Agent output -->
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path class="artFold" d="M28 16h54l16 16v52H28Z" />
+            <path class="artSheet" d="M22 10h54l16 16v52H22Z" />
+            <path class="artFold" d="M76 10v16h16Z" />
+            <line class="artRule" x1="36" y1="40" x2="76" y2="40" />
+            <line class="artRule" x1="36" y1="54" x2="68" y2="54" />
+            <circle class="artBlock" cx="74" cy="64" r="4.5" />
+          </svg>
+        </figure>
       </section>
 
-      <!-- ================= 04 · CAPABILITY MATRIX ================= -->
-      <section class="section-block" id="capabilities">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="home.caps.kicker">CAPABILITIES · 核心能力</span>
-            <h2 data-i18n="home.caps.title">一条运行时链路，六个观察面</h2>
-            <p data-i18n="home.caps.lead">全部能力按进程与设备边界清晰拆分，面向 Agent 编排，零黑盒猜测。</p>
-          </div>
-        </div>
-        <div class="cap-grid reveal" id="caps-grid"></div>
-      </section>
-
-      <!-- ================= 05 · ECOSYSTEM TERMINUS (BRIDGE TO DECRYPTHUB.COM) ================= -->
-      <section class="terminus reveal" aria-labelledby="terminus-title">
+      <!-- ================= 04 · TERMINUS (exact decrypthub.com .terminus) ================= -->
+      <section class="terminus" aria-labelledby="terminus-title">
         <div class="terminus__copy">
-          <span class="kicker">DECRYPTHUB ECOSYSTEM</span>
-          <h2 id="terminus-title" data-i18n="terminus.title">让 Agent 从真机取证、查资料到社区沉淀全链路打通</h2>
-          <p data-i18n="terminus.desc">
-            IOSDecryptHub 是 DecryptHub 逆向与安全研究生态的 iOS 运行时基础设施。前往主站浏览研究文章、大模型安全能力评测榜与开放平台 Skill。
-          </p>
-          <div class="terminus__actions">
-            <a class="btn-primary" href="https://decrypthub.com/" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="terminus.cta.main">访问 DecryptHub 官网</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a class="btn-secondary" href="https://decrypthub.com/developer/skill" target="_blank" rel="noopener noreferrer" data-i18n="terminus.cta.skill">接入 Agent 开放平台 ↗</a>
-          </div>
+          <h2 id="terminus-title" data-i18n="terminus.title">前往 DecryptHub 社区</h2>
+          <a class="btn-primary" href="https://decrypthub.com/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="terminus.cta.main">访问 decrypthub.com</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
 
         <svg class="terminus__art" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
