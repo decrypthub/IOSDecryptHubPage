@@ -350,3 +350,43 @@ Depiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/index.html
 SileoDepiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/sileo.json
 Icon: https://ios.decrypthub.com/depictions/com.iosdecrypthub/icon.png
 
+Package: com.iosdecrypthub
+Name: IOSDecryptHub
+Version: 2.0.5
+X-IDH-Source-Commit: 30b71a8a58c219ee1906f7001318a0a5bee12d48
+Architecture: iphoneos-arm64e
+Description: iOS 运行时安全分析工具 — 注入目标 App 后实时查看加解密明文、密钥、文件与网络行为（设备能力 API；电脑 CLI 提供标准 MCP）
+Maintainer: IOSDecryptHub
+Author: IOSDecryptHub
+Section: Tweaks
+Depends: ellekit
+Conflicts: com.iosdecrypthub.trollstore
+Filename: debs/com.iosdecrypthub_2.0.5_roothide.deb
+Size: 4335952
+MD5sum: fcdec2a90281da0bf69f3e7736bcd59b
+SHA1: 6b94fd577e940545185c47145809702710926381
+SHA256: 71e2b17f8b7fe158eec14a58eb008dcf23f438080eff43f6ab4ecce9beb3dfca
+Depiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/index.html
+SileoDepiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/sileo.json
+Icon: https://ios.decrypthub.com/depictions/com.iosdecrypthub/icon.png
+
+Package: com.iosdecrypthub
+Name: IOSDecryptHub
+Version: 2.0.5
+X-IDH-Source-Commit: 30b71a8a58c219ee1906f7001318a0a5bee12d48
+Architecture: iphoneos-arm64
+Description: iOS 运行时安全分析工具 — 注入目标 App 后实时查看加解密明文、密钥、文件与网络行为（设备能力 API；电脑 CLI 提供标准 MCP）
+Maintainer: IOSDecryptHub
+Author: IOSDecryptHub
+Section: Tweaks
+Depends: ellekit
+Conflicts: com.iosdecrypthub.trollstore
+Filename: debs/com.iosdecrypthub_2.0.5_rootless.deb
+Size: 2241728
+MD5sum: 1a56b580f20daa7df975b48c46f7eab1
+SHA1: 16d04d488a3d35238520e8213a43b3437fa4e817
+SHA256: 123fb4ef2a683bd257ba56b7fc7a412d426cab44aa23f8e58133e657e776ae02
+Depiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/index.html
+SileoDepiction: https://ios.decrypthub.com/depictions/com.iosdecrypthub/sileo.json
+Icon: https://ios.decrypthub.com/depictions/com.iosdecrypthub/icon.png
+

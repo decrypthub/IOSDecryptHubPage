@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.4\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.4)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.4 带来全新 Manager 原生大卡片 UI 与系统应用按需注入，补齐目标崩溃感知（target_terminated）、objc_call isa 校验与多类型参数、Hook NSData 全量预览/NSArray 展开与 Cronet/gRPC/静态 TLS 诊断。"
+          "markdown": "## IOSDecryptHub 2.0.5\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.5)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.5（contractVersion 4）补齐导入桩单桩反汇编、数据段去伪符号、256KB 内存与文件分片读取、事件字段投影与关联聚合、find_instances / objc_build_gpb 及 20s 存活心跳宽限。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.0.4"
+          "text": "2.0.5"
         },
         {
           "class": "DepictionTableTextView",

@@ -27,7 +27,7 @@ export const DICT = {
     'hero.cta.community': 'DecryptHub 官网',
 
     'install.title': '立即接入',
-    'install.cli.short': 'AI Agent MCP 网关 · v2.0.2',
+    'install.cli.short': 'AI Agent MCP 网关 · v2.0.3',
     'install.jb.short': 'iOS 15+ · Rootless / RootHide',
     'install.docs.title': '文档与能力',
     'install.docs.short': '93 项 MCP 能力 · 7 套逆向 Skill',
@@ -143,7 +143,7 @@ export const DICT = {
     'hero.cta.community': 'DecryptHub',
 
     'install.title': 'Connect',
-    'install.cli.short': 'AI Agent MCP Gateway · v2.0.2',
+    'install.cli.short': 'AI Agent MCP Gateway · v2.0.3',
     'install.jb.short': 'iOS 15+ · Rootless / RootHide',
     'install.docs.title': 'Docs & Tools',
     'install.docs.short': '93 MCP ops · 7 RE skills',
