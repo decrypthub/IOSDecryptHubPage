@@ -14,9 +14,6 @@
     "repo:update": "./scripts/update_repo.sh",
     "repo:add": "./scripts/update_repo.sh add"
   },
-  "dependencies": {
-    "three": "^0.169.0"
-  },
   "devDependencies": {
     "vite": "^5.4.10",
     "wrangler": "^4.127.1"

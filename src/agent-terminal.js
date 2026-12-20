@@ -117,15 +117,15 @@ function scriptFor(lang) {
     {
       type: 'user',
       text: zh
-        ? '已经用 TrollStore 把插件注入 CryptoTestHost，并在 App 里手动走完一次登录。帮我把这条登录链路摸清楚：请求打到哪、body 怎么加密、请求头那个 X-Sign 是怎么来的。'
-        : 'CryptoTestHost is injected via TrollStore and I tapped through login once. Reconstruct the chain: where the request goes, how the body is encrypted, and how the X-Sign header is made.',
+        ? '手机已装好 IOSDecryptHub 2.0.4 并勾选了 CryptoTestHost，在 App 里手动走完一次登录。用 idh 帮我摸清这条登录链路：请求打到哪、body 怎么加密、X-Sign 是怎么来的。'
+        : 'IOSDecryptHub 2.0.4 is active on CryptoTestHost and I tapped through login once. Reconstruct the chain via idh: target endpoint, body encryption, and how X-Sign is generated.',
     },
     {
       type: 'assistant',
       thinkMs: 980,
       text: zh
-        ? '设备端 MCP 已连上。我先握手确认变体和能力，再从网络事件里把登录请求捞出来，用时间窗把它和前后的加解密对齐。\n\n你是只要一份还原说明，还是还原完再写一份可复用的 Python 脚本？'
-        : 'Device MCP is up. I will handshake for variant and capabilities, pull the login request from net events, then correlate nearby crypto in a time window.\n\nDo you want the reconstruction only, or a reusable Python script after that?',
+        ? '本地 idh 2.0 MCP 已连接。我先检查在线进程和能力目录，再从网络事件里捞出登录请求，用时间窗对齐前后的加解密调用。\n\n你是只要一份还原说明，还是还原完再写一份可复用的 Python 脚本？'
+        : 'Local idh 2.0 MCP is up. I will inspect the online process and capabilities, pull the login request from net events, and correlate nearby crypto in a time window.\n\nDo you want the reconstruction only, or a reusable Python script afterward?',
     },
     {
       type: 'user',
@@ -137,18 +137,18 @@ function scriptFor(lang) {
       type: 'assistant',
       thinkMs: 720,
       text: zh
-        ? '好。按协议先 get_capabilities，再看事件总量，避免一上来就在噪声里打转。'
-        : 'Okay. Handshake with get_capabilities first, then check event volume so we do not start inside noise.',
+        ? '好。先通过 get_capabilities 与 get_stats 核对进程代际、引擎版本和事件总量，避免在噪声里打转。'
+        : 'Okay. First check process generation, engine version and event volume via get_capabilities and get_stats.',
     },
     {
       type: 'tool',
       name: 'get_capabilities',
-      args: '{}',
+      args: 'bundleId: com.demo.CryptoTestHost',
       ms: 640,
       holdMs: 1100,
       result: zh
-        ? 'version     1.25.0\nvariant     trollstore\narch        arm64\nphase       observe\nhost        CryptoTestHost\ncapabilities\n  hook_import   true\n  hook_method   true\n  unpack        true\n  mcp           true\ntools       44'
-        : 'version     1.25.0\nvariant     trollstore\narch        arm64\nphase       observe\nhost        CryptoTestHost\ncapabilities\n  hook_import   true\n  hook_method   true\n  unpack        true\n  mcp           true\ntools       44',
+        ? 'version     2.0.4\nvariant     rootless\narch        arm64\nphase       observe\nhost        CryptoTestHost (pid 27233)\ncapabilities\n  hook_import   true\n  hook_method   true\n  hook_inline   true\n  qbdi_trace    true\n  unpack        true\ntools       93 (13 device + 80 process)'
+        : 'version     2.0.4\nvariant     rootless\narch        arm64\nphase       observe\nhost        CryptoTestHost (pid 27233)\ncapabilities\n  hook_import   true\n  hook_method   true\n  hook_inline   true\n  qbdi_trace    true\n  unpack        true\ntools       93 (13 device + 80 process)',
     },
     {
       type: 'tool',
@@ -164,8 +164,8 @@ function scriptFor(lang) {
       type: 'assistant',
       thinkMs: 860,
       text: zh
-        ? 'trollstore / observe，hook 健康。186 条里网络只有 9 条，先按 login 过滤，把心跳和新闻 SDK 剔掉。'
-        : 'trollstore / observe, hooks healthy. Only 9 net events in 186. I will filter on login and drop heartbeats plus the news SDK.',
+        ? 'rootless / 2.0.4，93 项能力就绪，hook 健康。186 条里网络只有 9 条，先按 login 过滤，把心跳和新闻 SDK 剔掉。'
+        : 'rootless / 2.0.4, 93 capabilities ready, hooks healthy. Only 9 net events in 186. I will filter on login and drop heartbeats plus the news SDK.',
     },
     {
       type: 'tool',
@@ -296,8 +296,8 @@ function chromeHTML(lang) {
   return `
     <div class="agent-term__bar">
       <span class="agent-term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="agent-term__title">claude</span>
-      <span class="agent-term__meta">CryptoTestHost · 192.168.1.42:8088</span>
+      <span class="agent-term__title">claude · idh mcp</span>
+      <span class="agent-term__meta">CryptoTestHost · USB / idh.device/1</span>
     </div>
     <div class="agent-term__body"></div>
     <div class="agent-term__composer">
@@ -308,8 +308,8 @@ function chromeHTML(lang) {
     </div>
     <div class="agent-term__status">
       <span class="agent-term__live"></span>
-      <span>${zh ? 'idh mcp · 44 个工具' : 'idh mcp · 44 tools'}</span>
-      <span class="agent-term__model">opus</span>
+      <span>${zh ? 'idh 2.0.2 · 93 项能力 · 7 套逆向 Skill' : 'idh 2.0.2 · 93 capabilities · 7 RE skills'}</span>
+      <span class="agent-term__model">stdio MCP</span>
     </div>`;
 }
 
@@ -514,13 +514,20 @@ export function initAgentTerminal() {
     play(reduce);
   }
 
+  // Render first exchange immediately so the terminal never appears empty before scroll.
+  const initialSteps = scriptFor(lang).slice(0, 5);
+  (async () => {
+    const seedCtx = { ...ctxBase(), instant: true };
+    for (const step of initialSteps) await runStep(step, seedCtx);
+  })();
+
   observer = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
       start();
       observer.disconnect();
       observer = null;
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
   observer.observe(host.closest('#agent') || host);
 
   cleanup = () => {

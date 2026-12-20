@@ -48,6 +48,7 @@ function renderArticle(a) {
   const tag = tagOf(a);
   root.className = 'article-page';
   root.innerHTML = `
+    <a class="article-back" href="#">${escapeHtml(t('news.back'))}</a>
     <header class="article-head">
       <div class="article-head__meta">
         ${tag ? `<span class="article-card__tag">${escapeHtml(tag)}</span>` : ''}
@@ -136,6 +137,7 @@ function renderList() {
 function boot() {
   renderChrome('news');
   initI18n();
+  $$('.reveal').forEach((n) => n.classList.add('in'));
   route();
   window.addEventListener('scroll', updateProgress, { passive: true });
   window.addEventListener('resize', updateProgress, { passive: true });

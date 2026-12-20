@@ -1,39 +1,46 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="IOSDecryptHub 研究：免越狱 iOS 运行时分析是如何实现的。"
+      content="IOSDecryptHub 研究与版本动态：iOS 运行时分析架构演进、Agent MCP 实践与发布记录。"
     />
-    <meta name="theme-color" content="#050506" />
-    <title>研究 · IOSDecryptHub</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>研究与动态 · IOSDecryptHub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('idh-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', dark ? '#111315' : '#ffffff');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="scanline" aria-hidden="true"></div>
+    <header class="site-header" id="nav"></header>
 
-    <!-- ================= NAV ================= -->
-    <header class="nav nav--solid" id="nav"></header>
-
-    <main id="top" class="sub sub--bare">
+    <main id="top" class="sub">
       <div class="wrap">
         <header class="list-head reveal">
-          <span class="list-head__kicker" data-i18n="news.kicker">RESEARCH · 研究</span>
+          <span class="list-head__kicker" data-i18n="news.kicker">RESEARCH & RELEASES · 研究与动态</span>
         </header>
         <div id="news-root" class="articles reveal"></div>
       </div>
     </main>
 
-    <!-- ================= FOOTER ================= -->
     <footer class="foot" id="foot"></footer>
 
     <script type="module" src="/src/news.js"></script>

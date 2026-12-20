@@ -1,4 +1,4 @@
-// Shared chrome (nav + footer) for all pages. Zero-dependency vanilla JS.
+// Shared Paper chrome (nav + footer + theme + copy) aligned with decrypthub.com.
 import { t, getLang, setLang, initI18n } from './i18n.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
@@ -10,13 +10,20 @@ export const el = (tag, cls, html) => {
   return n;
 };
 
+const THEME_KEY = 'idh-theme';
+const MAIN_SITE_URL = 'https://decrypthub.com/';
+const OPEN_PLATFORM_URL = 'https://decrypthub.com/developer/skill';
+const TROLLSTORE_REPO = 'https://github.com/decrypthub/IOSDecryptHubTrollStore';
+const JAILBREAK_REPO = 'https://github.com/decrypthub/IOSDecryptHub';
+const CLI_REPO = 'https://github.com/decrypthub/idh-cli';
+
 const NAV_LINKS = [
   { href: '/', label: 'nav.home', key: 'home' },
   { href: '/docs.html', label: 'nav.docs', key: 'docs' },
   { href: '/news.html', label: 'nav.news', key: 'news' },
 ];
 
-const BRAND_SVG = `<svg viewBox="0 0 281 251" width="20" height="18" fill="currentColor" aria-hidden="true">
+export const BRAND_SVG = `<svg viewBox="0 0 281 251" width="24" height="22" fill="currentColor" aria-hidden="true">
   <g fill-rule="evenodd">
     <path d="M8,36L4,46L19,45L33,48L41,48L50,50L50,52L53,51L55,53L54,56L58,57L57,65L59,66L58,72L54,78L56,77L60,78L56,90L54,93L49,97L53,97L57,95L60,92L60,95L58,98L55,107L55,112L54,114L56,110L60,109L58,115L58,129L61,138L62,127L64,121L66,119L68,121L68,132L70,141L77,158L82,165L80,156L81,137L84,147L90,158L92,160L100,177L101,181L101,188L103,182L103,169L101,163L102,159L106,164L110,172L109,166L111,165L124,178L127,184L127,189L110,205L106,207L96,206L90,207L86,211L86,215L89,212L95,213L125,212L128,211L154,211L165,212L169,214L168,210L165,207L146,204L156,196L163,189L164,194L167,186L169,188L171,180L175,180L184,183L191,187L205,202L223,227L232,236L238,240L247,244L257,246L266,246L268,245L268,242L264,237L267,236L276,237L276,233L263,220L236,189L239,189L247,193L249,193L256,197L265,200L273,201L258,185L228,157L231,156L234,158L239,159L239,156L237,151L224,134L207,115L196,95L188,84L176,73L160,64L158,62L155,61L150,56L145,46L147,46L139,37L142,36L146,38L129,21L127,20L130,19L128,17L122,14L120,12L106,6L95,4L79,5L69,8L61,15L50,17L44,17L27,22L16,28Z"/>
     <path d="M151,180L153,184L153,189L138,204L135,206L123,207L118,205L125,198L131,194L140,186L143,179L147,176Z"/>
@@ -29,52 +36,112 @@ const BRAND_SVG = `<svg viewBox="0 0 281 251" width="20" height="18" fill="curre
   </g>
 </svg>`;
 
+const ICON_EXT = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+const ICON_SUN = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
+const ICON_MOON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
 const ICON_TELEGRAM = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4 2.5 12.1l6.2 2.1L17 8.2l-6.8 7.6 8.6 2.7L21 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const ICON_X = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.4 3h3.3L13.9 11 22 21h-6.1l-4.8-6.3L5.5 21H2.2l7.2-8.2L2 3h6.2l4.3 5.7L17.4 3Zm-1.1 16.2h1.8L7.8 4.7H5.8l10.5 14.5Z"/></svg>`;
 
-// 原公开仓维护越狱版，巨魔版独立维护源码和发布。
-const TROLLSTORE_REPO = 'https://github.com/decrypthub/IOSDecryptHubTrollStore';
-const JAILBREAK_REPO = 'https://github.com/decrypthub/IOSDecryptHub';
+function resolvedTheme() {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function applyTheme(mode, persist = true) {
+  const isDark = mode === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#111315' : '#ffffff');
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
+  }
+  const btn = $('#theme-btn');
+  if (btn) {
+    btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+    btn.setAttribute('aria-label', isDark ? t('theme.toLight') : t('theme.toDark'));
+    btn.title = isDark ? t('theme.toLight') : t('theme.toDark');
+  }
+}
+
+export async function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const input = el('textarea');
+  input.value = text;
+  input.setAttribute('readonly', '');
+  input.style.position = 'fixed';
+  input.style.opacity = '0';
+  document.body.appendChild(input);
+  input.select();
+  const copied = document.execCommand('copy');
+  input.remove();
+  if (!copied) throw new Error('copy failed');
+}
 
 /**
- * Render shared nav + footer into #nav / #foot.
+ * Render shared Paper header & footer into #nav / #foot.
  * @param {'home'|'docs'|'news'} active
  */
 export function renderChrome(active) {
   const nav = $('#nav');
   if (nav) {
-    nav.innerHTML = `
-      <a class="nav__brand" href="/" aria-label="IOSDecryptHub">
-        <span class="nav__mark" aria-hidden="true">${BRAND_SVG}</span>
-        <span class="nav__word">IOSDecrypt<b>Hub</b></span>
-      </a>
-      <nav class="nav__links" aria-label="navigation">
-        ${NAV_LINKS.map((l) => `<a href="${l.href}"${l.key === active ? ' class="active"' : ''}>${t(l.label)}</a>`).join('')}
-      </nav>
-      <button type="button" class="nav__lang" id="lang-btn" aria-label="${t('lang.label')}">${t('lang.switch')}</button>
-      <button class="nav__burger" id="burger" aria-label="menu" type="button">
-        <span></span><span></span><span></span>
-      </button>`;
-    $('#lang-btn')?.addEventListener('click', () => {
-      setLang(getLang() === 'zh' ? 'en' : 'zh');
-    });
-    $('#burger')?.addEventListener('click', () => nav.classList.toggle('open'));
-    $$('.nav__links a', nav).forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
-    // keep links + switch label in sync when language changes
-    document.addEventListener('idh:langchange', () => {
-      const linksEl = $('.nav__links', nav);
-      if (linksEl) {
-        linksEl.innerHTML = NAV_LINKS
-          .map((l) => `<a href="${l.href}"${l.key === active ? ' class="active"' : ''}>${t(l.label)}</a>`)
-          .join('');
-        $$('.nav__links a', nav).forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
-      }
-      const btn = $('#lang-btn');
-      if (btn) {
-        btn.textContent = t('lang.switch');
-        btn.setAttribute('aria-label', t('lang.label'));
-      }
-    });
+    const renderNav = () => {
+      const dark = resolvedTheme() === 'dark';
+      nav.innerHTML = `
+        <div class="site-header-bar">
+          <div class="nav__brand-group">
+            <a class="nav__brand" href="/" aria-label="IOSDecryptHub">
+              <span class="nav__mark" aria-hidden="true">${BRAND_SVG}</span>
+              <span class="nav__word">IOSDecrypt<b>Hub</b></span>
+            </a>
+            <span class="nav__sep" aria-hidden="true">/</span>
+            <a class="nav__parent" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer" title="${t('nav.mainSiteHint')}">
+              <span>DecryptHub</span>${ICON_EXT}
+            </a>
+          </div>
+
+          <nav class="nav__links" aria-label="navigation">
+            ${NAV_LINKS.map((l) => `
+              <a class="site-nav-link" href="${l.href}"${l.key === active ? ' aria-current="page"' : ''}>
+                <span>${t(l.label)}</span>
+                <span class="nav-underline" aria-hidden="true"></span>
+              </a>`).join('')}
+            <a class="site-nav-link site-nav-link--ext" href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer">
+              <span>${t('nav.community')}</span>${ICON_EXT}
+            </a>
+          </nav>
+
+          <div class="nav__actions">
+            <button type="button" class="nav__icon-btn" id="theme-btn" aria-label="${dark ? t('theme.toLight') : t('theme.toDark')}" title="${dark ? t('theme.toLight') : t('theme.toDark')}">
+              ${dark ? ICON_SUN : ICON_MOON}
+            </button>
+            <button type="button" class="nav__lang" id="lang-btn" aria-label="${t('lang.label')}">${t('lang.switch')}</button>
+            <button class="nav__burger" id="burger" aria-label="menu" aria-expanded="false" type="button">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>`;
+
+      $('#theme-btn')?.addEventListener('click', () => {
+        applyTheme(resolvedTheme() === 'dark' ? 'light' : 'dark');
+      });
+      $('#lang-btn')?.addEventListener('click', () => {
+        setLang(getLang() === 'zh' ? 'en' : 'zh');
+      });
+      $('#burger')?.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        $('#burger')?.setAttribute('aria-expanded', String(open));
+      });
+      $$('.nav__links a', nav).forEach((a) => a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        $('#burger')?.setAttribute('aria-expanded', 'false');
+      }));
+    };
+
+    renderNav();
+    document.addEventListener('idh:langchange', renderNav);
   }
 
   const foot = $('#foot');
@@ -84,16 +151,20 @@ export function renderChrome(active) {
         <div class="wrap foot__grid">
           <div class="foot__left">
             <div class="foot__brand">
-              <span class="nav__word">IOSDecrypt<b>Hub</b></span>
+              <div class="foot__brand-row">
+                <span class="nav__mark" aria-hidden="true">${BRAND_SVG}</span>
+                <span class="nav__word">IOSDecrypt<b>Hub</b></span>
+              </div>
               <p>${t('foot.desc')}</p>
             </div>
             <div class="foot__links">
+              <a href="${MAIN_SITE_URL}" target="_blank" rel="noopener noreferrer">${t('nav.community')} ↗</a>
+              <a href="${OPEN_PLATFORM_URL}" target="_blank" rel="noopener noreferrer">${t('foot.openPlatform')} ↗</a>
               <a href="/docs.html">${t('nav.docs')}</a>
               <a href="/news.html">${t('nav.news')}</a>
-              <a href="${TROLLSTORE_REPO}" target="_blank" rel="noopener noreferrer">${t('repo.trollstore')}</a>
-              <a href="${TROLLSTORE_REPO}/releases" target="_blank" rel="noopener noreferrer">${t('repo.trollstore.releases')}</a>
               <a href="${JAILBREAK_REPO}" target="_blank" rel="noopener noreferrer">${t('repo.jailbreak')}</a>
-              <a href="${JAILBREAK_REPO}/releases" target="_blank" rel="noopener noreferrer">${t('repo.jailbreak.releases')}</a>
+              <a href="${CLI_REPO}" target="_blank" rel="noopener noreferrer">idh-cli</a>
+              <a href="${TROLLSTORE_REPO}" target="_blank" rel="noopener noreferrer">${t('repo.trollstore')}</a>
             </div>
           </div>
           <div class="foot__social">
@@ -135,30 +206,15 @@ export function renderChrome(active) {
           <span>${t('foot.built')}</span>
         </div>`;
     };
+
     const bindFollowCopy = () => {
       $$('.foot__channel[data-copy]', foot).forEach((button) => {
         button.addEventListener('click', async () => {
           const name = button.dataset.copy;
           const net = $('.foot__channel-net', button);
           const original = net?.textContent;
-          const copyText = async (text) => {
-            if (navigator.clipboard?.writeText) {
-              await navigator.clipboard.writeText(text);
-              return;
-            }
-            const input = el('textarea');
-            input.value = text;
-            input.setAttribute('readonly', '');
-            input.style.position = 'fixed';
-            input.style.opacity = '0';
-            document.body.appendChild(input);
-            input.select();
-            const copied = document.execCommand('copy');
-            input.remove();
-            if (!copied) throw new Error('copy failed');
-          };
           try {
-            await copyText(name);
+            await copyToClipboard(name);
             button.classList.add('copied');
             if (net) net.textContent = t('foot.copied');
           } catch { /* keep original label */ }
@@ -169,6 +225,7 @@ export function renderChrome(active) {
         });
       });
     };
+
     renderFoot();
     bindFollowCopy();
     document.addEventListener('idh:langchange', () => {
@@ -181,39 +238,25 @@ export function renderChrome(active) {
 }
 
 export function initCopyButtons() {
-  $$('.install-copy[data-copy]').forEach((button) => button.addEventListener('click', async () => {
-    const originalLabel = button.getAttribute('aria-label');
-    const status = $('.sr-only', button);
-    const copyText = async (text) => {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return;
+  $$('.install-copy[data-copy]').forEach((button) => {
+    if (button.dataset.boundCopy) return;
+    button.dataset.boundCopy = '1';
+    button.addEventListener('click', async () => {
+      const originalLabel = button.getAttribute('aria-label');
+      const status = $('.sr-only', button);
+      try {
+        await copyToClipboard(button.dataset.copy);
+        button.classList.add('copied');
+        button.setAttribute('aria-label', t('foot.copied'));
+        if (status) status.textContent = t('foot.copied');
+      } catch {
+        button.classList.add('copy-failed');
       }
-      const input = el('textarea');
-      input.value = text;
-      input.setAttribute('readonly', '');
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      const copied = document.execCommand('copy');
-      input.remove();
-      if (!copied) throw new Error('copy failed');
-    };
-    try {
-      await copyText(button.dataset.copy);
-      button.classList.add('copied');
-      button.setAttribute('aria-label', '已复制');
-      if (status) status.textContent = '已复制';
-    } catch {
-      button.classList.add('copy-failed');
-      button.setAttribute('aria-label', '复制失败');
-      if (status) status.textContent = '复制失败';
-    }
-    setTimeout(() => {
-      button.classList.remove('copied', 'copy-failed');
-      button.setAttribute('aria-label', originalLabel);
-      if (status) status.textContent = '';
-    }, 1400);
-  }));
+      setTimeout(() => {
+        button.classList.remove('copied', 'copy-failed');
+        if (originalLabel) button.setAttribute('aria-label', originalLabel);
+        if (status) status.textContent = '';
+      }, 1400);
+    });
+  });
 }
