@@ -18,16 +18,16 @@ export const DYLIB_DOWNLOAD = {
 };
 
 export const JAILBREAK_RELEASE = {
-  version: '2.0.5',
-  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.5',
+  version: '2.0.6',
+  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.6',
   packages: {
     rootless: {
-      filename: 'com.iosdecrypthub_2.0.5_rootless.deb',
-      sha256: '123fb4ef2a683bd257ba56b7fc7a412d426cab44aa23f8e58133e657e776ae02',
+      filename: 'com.iosdecrypthub_2.0.6_rootless.deb',
+      sha256: 'ed81ddfd4d611343f93c897727d411cb869a79e922800485b58e492975d25c75',
     },
     roothide: {
-      filename: 'com.iosdecrypthub_2.0.5_roothide.deb',
-      sha256: '71e2b17f8b7fe158eec14a58eb008dcf23f438080eff43f6ab4ecce9beb3dfca',
+      filename: 'com.iosdecrypthub_2.0.6_roothide.deb',
+      sha256: '28680d08beb6e544051631e0f886bffdcfb449fb69a29a26359e1dc2f13eac01',
     },
   },
 };

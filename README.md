@@ -144,6 +144,11 @@ npx wrangler deploy
 - 手机端 [v2.0.3](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.3) 加固安装/升级/卸载全生命周期（`postinst` 双服务重启重试与旧 Manager 清理、`prerm` 删 `.app` 前 `uicache -u`、`postrm` 全量日志/锁/缓存清理与 `purge` 全清、正确写入 `X-IDH-Source-Commit`），保留 Manager 更新红点与一键加源；官网首页与文档页同步 Sileo / Zebra 一键加源按钮。
 - 电脑端 `ios-decrypt-hub 2.0.1` 同步发布 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.1/) 与 [GitHub Release](https://github.com/decrypthub/idh-cli/releases/tag/decrypthub-v2.0.1)，新增 `idh doctor`、7 套内置/热更新 AI 逆向技能与 5 分钟指南。
 
+## v2.0.6 越狱版与 idh-cli 2.0.4 稳定性与安全预检发布（2026-12-21）
+
+- 手机端 [v2.0.6](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.6)（`contractVersion: 4`）新增导入桩与函数体内危险 16B 指令 inline hook 硬拒绝、Agent 自动补齐 `process_generation`、`capture_memory` 64KB 上限与 `logical_len`/`truncated` 回显及 `update_slot` 热调、`fast_read` 独立读通道（并发 4）、`capture_multi` 放开 `x0`–`x28`、ASLR 漂移硬校验及 `payload.memory[]` 有界 ASCII/UTF-8 预览。
+- 电脑端 `ios-decrypt-hub 2.0.4` 同步发布 [PyPI](https://pypi.org/project/ios-decrypt-hub/2.0.4/)（桌面组件包随主仓 `v2.0.6` Release 一并交付），修复 Windows 非 TTY 管道 JSON 中文编码异常并补齐技能/schema 说明。
+
 ## v2.0.5 越狱版与 idh-cli 2.0.3 能力与体验收口发布（2026-12-20）
 
 - 手机端 [v2.0.5](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.5)（`contractVersion: 4`）补齐导入桩单桩反汇编与数据段识别、`read_memory` 256KB + `base64`、`read_file` 分片、`query_events` 字段投影、`correlate_request` 聚合摘要、`list_loaded_images` `scope`/`path` 过滤、`find_instances`、`objc_build_gpb`、`NSURLSessionDataDelegate` 响应观测及 20s 心跳宽限。
