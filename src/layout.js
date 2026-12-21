@@ -15,7 +15,7 @@ const MAIN_SITE_URL = 'https://decrypthub.com/';
 const OPEN_PLATFORM_URL = 'https://decrypthub.com/developer/skill';
 const TROLLSTORE_REPO = 'https://github.com/decrypthub/IOSDecryptHubTrollStore';
 const JAILBREAK_REPO = 'https://github.com/decrypthub/IOSDecryptHub';
-const CLI_REPO = 'https://github.com/decrypthub/idh-cli';
+const CLI_REPO = 'https://github.com/decrypthub/IOSDecryptHub/tree/main/cli';
 
 const NAV_LINKS = [
   { href: '/', label: 'nav.home', key: 'home' },
@@ -159,7 +159,7 @@ export function renderChrome(active) {
               <a href="/docs.html">${t('nav.docs')}</a>
               <a href="/news.html">${t('nav.news')}</a>
               <a href="${JAILBREAK_REPO}" target="_blank" rel="noopener noreferrer">${t('repo.jailbreak')}</a>
-              <a href="${CLI_REPO}" target="_blank" rel="noopener noreferrer">idh-cli</a>
+              <a href="${CLI_REPO}" target="_blank" rel="noopener noreferrer">idh CLI</a>
               <a href="${TROLLSTORE_REPO}" target="_blank" rel="noopener noreferrer">${t('repo.trollstore')}</a>
             </div>
           </div>
