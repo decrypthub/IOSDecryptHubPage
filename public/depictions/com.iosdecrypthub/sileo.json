@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.6\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.6)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.6（contractVersion 4）新增导入桩与函数体内危险 16B 指令 inline hook 预检硬拒绝、Agent 自动补齐 process_generation、capture_memory 64KB 上限与截断回显/热调、fast_read 独立读通道、capture_multi x0–x28、ASLR 校验及 memory[] ASCII/UTF-8 预览。"
+          "markdown": "## IOSDecryptHub 2.0.8\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.8)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.8（contractVersion 4）紧急修复 Loader/Mach IPC 误入 WebKit XPC 进程引发 iOS 15+ WebContent 沙盒 SIGKILL 导致第三方浏览器（Via/Chrome/Edge/夸克等）无法加载网页的问题，并包含 2.0.7 的 VMP 栈回溯防崩、清零 objc_copyClassList、QBDI 增强与 Daemon 防假绿修复。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.0.6"
+          "text": "2.0.8"
         },
         {
           "class": "DepictionTableTextView",
