@@ -32,9 +32,12 @@ export const DICT = {
     'install.docs.title': '文档与能力',
     'install.docs.short': '93 项 MCP 能力 · 7 套逆向 Skill',
     'install.ts.short': 'iOS 14+ · 单文件 dylib',
+    'install.skills.hub': 'DecryptHub 技能开放平台 ↗',
 
     'hero.dl.title': '巨魔版 v{ver}',
     'hero.src.title': '越狱版 v{ver}',
+    'release.notes': '发布说明',
+    'release.version': '当前越狱版 v{ver} · 完整 deb',
 
     'story.title': '从注入到脚本，\n全程交给 Agent',
     'story.s1': '注入引擎',
@@ -148,6 +151,7 @@ export const DICT = {
     'install.docs.title': 'Docs & Tools',
     'install.docs.short': '93 MCP ops · 7 RE skills',
     'install.ts.short': 'iOS 14+ · standalone dylib',
+    'install.skills.hub': 'DecryptHub Skills Open Platform ↗',
 
     'hero.dl.title': 'TrollStore v{ver}',
     'hero.src.title': 'Jailbreak v{ver}',
