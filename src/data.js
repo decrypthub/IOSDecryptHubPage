@@ -18,16 +18,16 @@ export const DYLIB_DOWNLOAD = {
 };
 
 export const JAILBREAK_RELEASE = {
-  version: '2.0.8',
-  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.8',
+  version: '2.0.9',
+  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9',
   packages: {
     rootless: {
-      filename: 'com.iosdecrypthub_2.0.8_rootless.deb',
-      sha256: 'dc59db8dec02a8567e9ba5bc877a001c3b109802e1001f81ea59c3cd0c396044',
+      filename: 'com.iosdecrypthub_2.0.9_rootless.deb',
+      sha256: '33a908d52cd88ef8c07303e6a213533f4e3dc70e9caf60de24d5ff493761556c',
     },
     roothide: {
-      filename: 'com.iosdecrypthub_2.0.8_roothide.deb',
-      sha256: '06550f917992d2b5cb2ea9b91c915e4a9857cea4b6521b30561a4abee83e8686',
+      filename: 'com.iosdecrypthub_2.0.9_roothide.deb',
+      sha256: '8d070dd1e2113ed9d39d121eb9298f6cbf846b7548fc993a841a8219da0e6a23',
     },
   },
 };
@@ -182,7 +182,7 @@ export const MCP_TOOLS = [
     desc: '握手工具，应最先调用。返回插件版本、打包变体、CPU 架构、当前阶段与按 tier 的 hook 能力标志，据此决定使用哪种分析路径。',
     desc_en: 'Handshake tool, call first. Returns plugin version, packaging variant, CPU arch, current phase and per-tier hook capability flags so you can choose a supported path.',
     in: '{\n  "name": "get_capabilities",\n  "arguments": {}\n}',
-    out: '{ "version":"2.0.8", "variant":"rootless", "arch":"arm64",\n  "phase":"observe",\n  "capabilities": { "hook_import":true, "hook_method":true, "unpack":true } }',
+    out: '{ "version":"2.0.9", "variant":"rootless", "arch":"arm64",\n  "phase":"observe",\n  "capabilities": { "hook_import":true, "hook_method":true, "unpack":true } }',
   },
   {
     name: 'disassemble', tier: 'tier-0', req: 'bytes',
