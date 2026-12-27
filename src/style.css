@@ -1438,3 +1438,68 @@ img, svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------------- Open Source grid ---------------- */
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--group-divider);
+  background: var(--group-divider);
+}
+.oss-grid > li {
+  min-width: 0;
+  display: flex;
+}
+.oss-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color var(--motion-state);
+}
+.oss-card:hover {
+  background: var(--wash);
+}
+.oss-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.oss-card__top strong {
+  font-size: 1.12rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.oss-card__top span {
+  color: var(--ink-soft);
+  transition: color var(--motion-state), transform var(--motion-state);
+}
+.oss-card:hover .oss-card__top span {
+  color: var(--ink);
+  transform: translate(1px, -1px);
+}
+.oss-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.oss-card code {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--type-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 820px) {
+  .oss-grid { grid-template-columns: 1fr; }
+}

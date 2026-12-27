@@ -21,7 +21,16 @@ export const DICT = {
     'hero.title': '把 iOS 运行时\n交给 Agent',
     'hero.premise': '手机装引擎，电脑接 MCP，连上即分析。',
     'hero.cta.primary': '立即接入',
+    'hero.cta.github': 'GitHub 开源',
     'hero.cta.community': 'DecryptHub 官网',
+
+    'oss.title': '开源项目',
+    'oss.subtitle': '面向 AI Agent 的三端逆向工具与实战案例，全部在 GitHub 开源。',
+    'oss.org': 'github.com/decrypthub ↗',
+    'oss.idh': 'iOS 越狱运行时分析引擎与 idh CLI / MCP 网关',
+    'oss.adh': 'Android Zygisk 运行时分析平台与 adh CLI / MCP 网关',
+    'oss.wdh': '浏览器取证、全量抓包与断点调试 MCP / CLI',
+    'oss.cases': 'Web / Android / iOS 逆向分析案例与可复现代码',
 
     'install.title': '立即接入',
     'install.cli.short': 'AI Agent MCP 网关 · v2.2.0',
@@ -133,7 +142,16 @@ export const DICT = {
     'hero.title': 'Hand iOS runtime\nto your Agent',
     'hero.premise': 'Device engine + MCP gateway. Connect and analyze.',
     'hero.cta.primary': 'Get started',
+    'hero.cta.github': 'GitHub',
     'hero.cta.community': 'DecryptHub',
+
+    'oss.title': 'Open Source',
+    'oss.subtitle': 'AI-Agent reverse-engineering tools across iOS, Android, and Web, plus reproducible case studies.',
+    'oss.org': 'github.com/decrypthub ↗',
+    'oss.idh': 'iOS jailbreak runtime analysis engine & idh CLI / MCP gateway',
+    'oss.adh': 'Android Zygisk runtime analysis platform & adh CLI / MCP gateway',
+    'oss.wdh': 'Browser forensics, traffic capture & breakpoint debugger MCP / CLI',
+    'oss.cases': 'Reproducible Web / Android / iOS reverse-engineering case studies',
 
     'install.title': 'Connect',
     'install.cli.short': 'AI Agent MCP Gateway · v2.2.0',

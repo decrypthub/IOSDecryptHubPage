@@ -1,5 +1,7 @@
 # IOSDecryptHubPage
 
+**中文** | [English](README.en.md)
+
 [![Telegram](https://img.shields.io/badge/Telegram-%40decrypthubteam-26A5E4?logo=telegram&logoColor=white)](https://t.me/decrypthubteam)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
