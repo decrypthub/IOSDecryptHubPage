@@ -19,6 +19,7 @@ const tagOf = (a) => (isEn() ? a.tagEn || a.tag : a.tag) || '';
 
 /* ---------------- reading progress (article only) ---------------- */
 let progressEl = null;
+let tocObserver = null;
 
 function mountProgress() {
   if (!progressEl) {
@@ -63,10 +64,17 @@ function renderArticle(a) {
     </div>`;
   mountProgress();
 
-  // 章节锚点 + 左侧目录 + scrollspy
-  const headings = $$('.article__body h3', root);
+  document.title = `${d.title} · IOSDecryptHub`;
+  // 章节锚点 + 左侧目录 + scrollspy（兼容 ## -> h3 与 ### -> h4）
+  tocObserver?.disconnect();
+  tocObserver = null;
+  const headings = $$('.article__body h3, .article__body h4', root);
   headings.forEach((h, i) => { h.id = `sec-${i + 1}`; });
   const toc = $('.article-toc', root);
+  if (!headings.length) {
+    toc?.remove();
+    return;
+  }
   headings.forEach((h, i) => {
     const link = el('a', '', `<i>${String(i + 1).padStart(2, '0')}</i>${escapeHtml(h.textContent)}`);
     link.href = `#sec-${i + 1}`;
@@ -81,10 +89,10 @@ function renderArticle(a) {
   const setActive = (id) => {
     links.forEach((n) => n.classList.toggle('active', n.getAttribute('href') === '#' + id));
   };
-  const io = new IntersectionObserver((entries) => {
+  tocObserver = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
   }, { rootMargin: '-15% 0px -70% 0px' });
-  headings.forEach((h) => io.observe(h));
+  headings.forEach((h) => tocObserver.observe(h));
 }
 
 /* ---------------- hash router ---------------- */
@@ -110,10 +118,15 @@ function route() {
 /* ---------------- list ---------------- */
 function renderList() {
   const root = $('#news-root');
+  tocObserver?.disconnect();
+  tocObserver = null;
   unmountProgress();
+  document.title = t('title.news');
   root.className = 'articles';
   root.innerHTML = '';
-  [...NEWS_ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).forEach((a, i) => {
+  NEWS_ARTICLES.map((a, idx) => ({ a, idx }))
+    .sort((x, y) => y.a.date.localeCompare(x.a.date) || y.idx - x.idx)
+    .forEach(({ a }, i) => {
     const d = pick(a);
     const card = el('a', 'article-card' + (i === 0 ? ' article-card--latest' : ''));
     card.href = `#/${a.slug}`;

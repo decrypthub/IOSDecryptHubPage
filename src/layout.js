@@ -138,7 +138,16 @@ export function renderChrome(active) {
     };
 
     renderNav();
-    document.addEventListener('idh:langchange', renderNav);
+    const syncTitle = () => {
+      if (active === 'home') document.title = t('title.home');
+      else if (active === 'docs') document.title = t('title.docs');
+      else if (active === 'news' && !location.hash.replace(/^#\//, '')) document.title = t('title.news');
+    };
+    syncTitle();
+    document.addEventListener('idh:langchange', () => {
+      renderNav();
+      syncTitle();
+    });
   }
 
   const foot = $('#foot');
