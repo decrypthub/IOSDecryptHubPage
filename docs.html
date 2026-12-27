@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="IOSDecryptHub 使用文档：安装越狱端引擎、配置 idh 2.0 电脑端网关，并通过标准 MCP 将 93 项 iOS 运行时能力交给 AI Agent。"
+      content="IOSDecryptHub 使用文档：安装越狱端插件、配置 idh MCP 网关，用 AI Agent 完成 iOS 运行时分析。"
     />
     <meta name="theme-color" content="#ffffff" />
     <title>文档 · IOSDecryptHub</title>
@@ -36,137 +36,140 @@
       <div class="wrap">
         <header class="sub__head reveal">
           <span class="sub__kicker" data-i18n="docs.kicker">DOCS · 文档</span>
-          <h1 data-i18n="docs.title">从注入到证据</h1>
-          <p data-i18n="docs.subtitle">面向 2.0 Agent-First 架构的使用与能力参考：安装手机端引擎，用 idh 网关连接设备，并通过 MCP 让 AI 读取与验证运行时事实。</p>
+          <h1 data-i18n="docs.title">三步接入，让 AI 直接看懂 App</h1>
+          <p data-i18n="docs.subtitle">手机装插件负责采集、Hook 和反汇编；电脑装 idh 把这些能力接进 Claude Code、Codex 或 Cursor。</p>
         </header>
 
         <div class="docs">
           <aside class="toc reveal" aria-label="文档目录">
             <a href="#start" class="active" data-i18n="docs.toc.start">开始前</a>
             <a href="#install" data-i18n="docs.toc.install">安装与连接</a>
-            <a href="#workflow" data-i18n="docs.toc.workflow">分析流程</a>
+            <a href="#workflow" data-i18n="docs.toc.workflow">怎么用</a>
             <a href="#mcp" data-i18n="docs.toc.mcp">MCP 工具</a>
-            <a href="#limits" data-i18n="docs.toc.limits">边界与限制</a>
+            <a href="#limits" data-i18n="docs.toc.limits">使用边界</a>
           </aside>
 
           <div class="docs__body">
             <section id="start">
               <h2 data-i18n="docs.start.h2">开始前</h2>
-              <p data-i18n="docs.start.lead">IOSDecryptHub 运行在目标 App 进程内，通过 idh 2.0 网关把运行时取证与逆向能力以标准 MCP 协议暴露给 AI Agent，它不是代理服务器。</p>
+              <p data-i18n="docs.start.lead">IOSDecryptHub 直接运行在目标 App 进程里，不需要配代理或抓包证书，就能看到加解密、网络、文件和调用栈。</p>
               <ol class="start__steps">
                 <li>
-                  <b data-i18n="docs.start.step1t">准备设备环境</b>
-                  <p data-i18n="docs.start.step1d">推荐 iOS 15.0+ Rootless 或 RootHide 越狱设备（免越狱设备可使用独立维护的 TrollStore 版本）。</p>
+                  <b data-i18n="docs.start.step1t">1. 准备越狱 iPhone</b>
+                  <p data-i18n="docs.start.step1d">支持 iOS 15+ 的 Rootless（arm64）与 RootHide（arm64e）越狱环境，两种包不要混装。</p>
                 </li>
                 <li>
-                  <b data-i18n="docs.start.step2t">选择目标 App</b>
-                  <p data-i18n="docs.start.step2d">在手机端 IOSDecryptHub Manager 中开启目标 App（支持个人应用与按需开启普通系统应用），未选中的进程不启用采集。</p>
+                  <b data-i18n="docs.start.step2t">2. 勾选目标 App</b>
+                  <p data-i18n="docs.start.step2d">打开桌面上的 IOSDecryptHub，开启要分析的 App，然后重启该 App；没勾选的应用不会注入。</p>
                 </li>
                 <li>
-                  <b data-i18n="docs.start.step3t">连接 idh 2.0 网关</b>
-                  <p data-i18n="docs.start.step3d">电脑安装 ios-decrypt-hub，优先通过 USB（或在 Manager 显式开启局域网）连接设备并运行 idh doctor 体检。</p>
+                  <b data-i18n="docs.start.step3t">3. 电脑安装并连接</b>
+                  <p data-i18n="docs.start.step3d">安装 ios-decrypt-hub（需 Python 3.10+），推荐插 USB 用 idh connect usb 连接，运行 idh doctor 确认就绪。</p>
                 </li>
                 <li>
-                  <b data-i18n="docs.start.step4t">接入 AI Agent</b>
-                  <p data-i18n="docs.start.step4d">在 Claude Code、Codex 或 Cursor 中配置 idh mcp，即可调用 93 项设备/进程能力与 7 套内置逆向 Skill。</p>
+                  <b data-i18n="docs.start.step4t">4. 接进 AI 客户端</b>
+                  <p data-i18n="docs.start.step4d">配置 idh mcp 后即可调用 12 个稳定工具（底层覆盖 95 项设备与进程能力）及 7 套内置分析技能。</p>
                 </li>
               </ol>
-              <p class="note" data-i18n="docs.start.note">设备端进程服务默认只监听回环；局域网访问需在 Manager 中显式开启，所有变更类操作均经过 CLI 本地确认门禁。</p>
+              <p class="note" data-i18n="docs.start.note">手机服务默认只监听本机回环；需要走局域网时请在手机 Manager 的「连接」页手动开启，且仅在可信网络使用。</p>
             </section>
 
             <section id="install">
               <h2 data-i18n="docs.install.h2">安装与连接</h2>
-              <p data-i18n="docs.install.lead">越狱 2.0 是面向 AI Agent 的主力架构；巨魔版继续独立维护源码和发布。请选择与设备环境匹配的路线。</p>
+              <p data-i18n="docs.install.lead">整包通过官方签名 APT 源分发，手机端与电脑端分开安装，按顺序配一次即可长期使用。</p>
 
               <div class="install-grid">
                 <article class="install-path">
-                  <span class="install-path__index">01 · JAILBREAK（推荐 · AI AGENT 主线）</span>
-                  <h3 data-i18n="docs.install.jb.h3">越狱插件源</h3>
-                  <p><strong data-jailbreak-title="release.version">当前越狱版 v2.0.9 · 完整 deb</strong></p>
-                  <p data-i18n="docs.install.jb.p1">适用于 iOS 15.0+ rootless / roothide 环境。两种包对应不同的设备架构，不能混装：</p>
-                  <p><a href="https://github.com/decrypthub/IOSDecryptHub" target="_blank" rel="noopener noreferrer" data-i18n="repo.jailbreak">越狱版源码</a> · <a data-jailbreak-release href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9" target="_blank" rel="noopener noreferrer" data-i18n="release.notes">发布说明</a></p>
+                  <span class="install-path__index">01 · PHONE / 手机端</span>
+                  <h3 data-i18n="docs.install.jb.h3">添加越狱源并安装</h3>
+                  <p><strong data-jailbreak-title="release.version">当前版本 v2.0.9 · 完整 deb</strong></p>
+                  <p data-i18n="docs.install.jb.p1">一个包里已包含 Manager、Loader、常驻服务与分析引擎，后续直接在 Sileo / Zebra 升级即可。</p>
                   <ol class="prose-list">
-                    <li data-i18n="docs.install.jb.s1">在 Sileo、Zebra 等包管理器中添加官方签名源。</li>
-                    <li data-i18n="docs.install.jb.s2">安装 <code>com.iosdecrypthub</code>，选择与设备环境匹配的包。</li>
-                    <li data-i18n="docs.install.jb.s3">在桌面打开 IOSDecryptHub，选择要注入的目标 App。</li>
-                    <li data-i18n="docs.install.jb.s4">重启目标 App，使用电脑端 idh（USB 或显式开启的 LAN）连接设备服务。</li>
+                    <li data-i18n="docs.install.jb.s1">添加官方源 <code>https://ios.decrypthub.com/</code>。</li>
+                    <li data-i18n="docs.install.jb.s2">安装 <code>com.iosdecrypthub</code>（Rootless 选 arm64，RootHide 选 arm64e）。</li>
+                    <li data-i18n="docs.install.jb.s3">打开 IOSDecryptHub，开启目标 App 后重启它。</li>
                   </ol>
                   <p class="release-downloads">
-                    <a href="sileo://source/https://ios.decrypthub.com/" data-i18n="repo.add.sileo">一键添加到 Sileo</a>
+                    <a href="sileo://source/https://ios.decrypthub.com/" data-i18n="repo.add.sileo">添加到 Sileo</a>
                     <a href="zbra://sources/add/https://ios.decrypthub.com/" data-i18n="repo.add.zebra">添加到 Zebra</a>
                     <a data-jailbreak-download="rootless" href="/debs/com.iosdecrypthub_2.0.9_rootless.deb" download>Rootless deb</a>
                     <a data-jailbreak-download="roothide" href="/debs/com.iosdecrypthub_2.0.9_roothide.deb" download>RootHide deb</a>
+                    <a data-jailbreak-release href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9" target="_blank" rel="noopener noreferrer" data-i18n="release.notes">发布说明</a>
                   </p>
-                  <code class="install-path__repo">https://ios.decrypthub.com/</code>
                 </article>
 
                 <article class="install-path">
-                  <span class="install-path__index">02 · TROLLSTORE（独立维护）</span>
-                  <h3 data-i18n="docs.install.tf.h3">TrollStore 注入器</h3>
-                  <p data-i18n="docs.install.tf.p1">适用于已安装 TrollStore 和兼容注入器的免越狱设备：</p>
-                  <p><a href="https://github.com/decrypthub/IOSDecryptHubTrollStore" target="_blank" rel="noopener noreferrer" data-i18n="repo.trollstore">巨魔版源码</a> · <a href="https://github.com/decrypthub/IOSDecryptHubTrollStore/releases" target="_blank" rel="noopener noreferrer" data-i18n="repo.trollstore.releases">巨魔版下载</a></p>
-                  <ol class="prose-list">
-                    <li data-i18n="docs.install.tf.s1">从首页或 GitHub Releases 下载当前版本 dylib（v1.27.6）。</li>
-                    <li data-i18n="docs.install.tf.s2">在注入器中选择目标 App，添加 dylib 并执行注入。</li>
-                    <li data-i18n="docs.install.tf.s3">完全退出并重新启动目标 App。</li>
-                    <li data-i18n="docs.install.tf.s4">确认设备地址后，再按需通过 idh 或客户端接入。</li>
-                  </ol>
+                  <span class="install-path__index">02 · DESKTOP / 电脑端</span>
+                  <h3 data-i18n="docs.install.idh.h3">安装 idh 并连接设备</h3>
+                  <p data-i18n="docs.install.idh.p1">推荐 USB 直连（免开局域网）；看到 IDH Doctor [READY] 就说明链路已通。</p>
+                  <pre class="doc-code">pip install -U ios-decrypt-hub
+idh connect usb
+idh doctor</pre>
+                  <p data-i18n="docs.install.idh.p2">走局域网时，先在手机 Manager「连接」页开启 LAN，再把命令换成 idh connect &lt;手机IP&gt;:8088。</p>
+                  <p>
+                    <a href="https://github.com/decrypthub/IOSDecryptHub/blob/main/cli/QUICKSTART.md" target="_blank" rel="noopener noreferrer" data-i18n="docs.install.idh.quickstart">5 分钟实战指南 →</a>
+                    &nbsp;·&nbsp;
+                    <a href="https://pypi.org/project/ios-decrypt-hub/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+                  </p>
                 </article>
               </div>
 
               <div class="docs__subsection">
-                <h3 data-i18n="docs.install.idh.h3">PC 端 · idh 2.0 网关（AI Agent 专用）</h3>
-                <p data-i18n="docs.install.idh.p1">越狱 2.0 推荐 USB 连接（也可在 Manager 显式开启 LAN），5 分钟跑通并直接接入 Claude Code / Codex：</p>
-                <pre class="doc-code">python3 -m pip install --upgrade ios-decrypt-hub
-idh connect usb
-idh doctor
-idh tools --bundle-id &lt;bundle_id&gt;
-idh mcp</pre>
-                <p data-i18n="docs.install.idh.p2"><code>idh mcp</code> 为 Claude Code、Codex 等 AI Agent 提供标准本机 stdio MCP，并内置 7 套可热更新的逆向与取证 Skill（<code>idh skills</code> / <code>idh_list_skills</code>），把全部运行时取证、加解密审计、Hook、Trace、反汇编与砸壳能力直接交给 AI 客户端。</p>
-                <p>
-                  <a href="https://github.com/decrypthub/IOSDecryptHub/blob/main/cli/QUICKSTART.md" target="_blank" rel="noopener noreferrer" data-i18n="docs.install.idh.quickstart">查看 5 分钟 AI Agent 实战指南（含 MCP 配置与 Prompt 示例）→</a>
-                  &nbsp;·&nbsp;
-                  <a href="https://decrypthub.com/developer/skill" target="_blank" rel="noopener noreferrer" data-i18n="install.skills.hub">DecryptHub 技能开放平台 ↗</a>
-                </p>
+                <h3 data-i18n="docs.install.mcp.h3">接入 MCP 客户端</h3>
+                <p data-i18n="docs.install.mcp.p">适用于 Claude Code、Codex、Cursor 或其他支持 stdio MCP 的客户端：</p>
+                <pre class="doc-code">{
+  "mcpServers": {
+    "ios-decrypt-hub": {
+      "command": "idh",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+                <p class="note" data-i18n="docs.install.mcp.note">多台设备同时在线时，先运行 idh devices 查看连接 ID，再在 args 中追加 "--target" 和对应 ID。</p>
               </div>
             </section>
 
             <section id="workflow">
-              <h2 data-i18n="docs.workflow.h2">分析流程</h2>
-              <p data-i18n="docs.workflow.lead">建议先让 Agent 体检覆盖面与事件流，再做动态 Hook 与二进制定位，最后输出最小可复现证据。</p>
+              <h2 data-i18n="docs.workflow.h2">怎么用</h2>
+              <p data-i18n="docs.workflow.lead">接好 MCP 后直接用自然语言提问就行，AI 会自己调工具取证、翻文档和交叉核对。</p>
               <div class="workflow">
                 <article class="workflow__item">
                   <span>01</span>
-                  <h3 data-i18n="docs.workflow.capture.h3">覆盖面自检与事件检索</h3>
-                  <p data-i18n="docs.workflow.capture.p">先用 get_capture_coverage 识别 Cronet/gRPC/静态 TLS 等自研网络栈，再用 query_events 分页检索关键事件。</p>
+                  <h3 data-i18n="docs.workflow.s1.h3">先确认目标在线</h3>
+                  <p data-i18n="docs.workflow.s1.p">让 AI 先做一次快速侦察，确认目标 App 进程、已装 Hook 和镜像基址。</p>
                 </article>
                 <article class="workflow__item">
                   <span>02</span>
-                  <h3 data-i18n="docs.workflow.trace.h3">动态 Hook 与调用点定位</h3>
-                  <p data-i18n="docs.workflow.trace.p">用 hook_method（支持 NSData 全量预览与容器展开）、hook_inline 与 find_string_refs / disassemble_function 确认真实实现。</p>
+                  <h3 data-i18n="docs.workflow.s2.h3">按场景加载分析技能</h3>
+                  <p data-i18n="docs.workflow.s2.p">内置 7 套逆向技能（签名还原、静态加密库、动态 Hook、砸壳等），AI 会按需读取。</p>
                 </article>
                 <article class="workflow__item">
                   <span>03</span>
-                  <h3 data-i18n="docs.workflow.correlate.h3">关联因果链与验证</h3>
-                  <p data-i18n="docs.workflow.correlate.p">以网络请求为锚点关联时间窗内的加解密与 Keychain 操作，必要时用带 isa 校验的 objc_call 做参数对照验证。</p>
+                  <h3 data-i18n="docs.workflow.s3.h3">抓证据、做动态验证</h3>
+                  <p data-i18n="docs.workflow.s3.p">结合网络请求、加解密记录、反汇编或指令轨迹定位逻辑；改状态的操作必须显式确认。</p>
                 </article>
                 <article class="workflow__item">
                   <span>04</span>
-                  <h3 data-i18n="docs.workflow.export.h3">沉淀最小证据</h3>
-                  <p data-i18n="docs.workflow.export.p">只导出完成问题所需的事件和诊断信息，敏感字段应在本地脱敏保存，并可将方法论沉淀到 DecryptHub 社区。</p>
+                  <h3 data-i18n="docs.workflow.s4.h3">离线沉淀与复算</h3>
+                  <p data-i18n="docs.workflow.s4.p">大体积事件和 QBDI 轨迹可直接导出到电脑本地分析，避免塞爆对话上下文。</p>
                 </article>
+              </div>
+
+              <div class="docs__subsection">
+                <h3 data-i18n="docs.workflow.prompt.h3">可以直接复制给 AI 的例子</h3>
+                <pre class="doc-code" data-i18n="docs.workflow.prompt.body">先帮我确认目标 App 在线，然后分析刚才触发的登录请求里的 X-Sign 是怎么算的。
+给我带事件编号和调用栈的证据，并写一段能离线复算的 Python 验证脚本。</pre>
               </div>
             </section>
 
             <section id="mcp">
               <h2 data-i18n="docs.mcp.h2">MCP 工具</h2>
-              <p data-i18n="docs.mcp.lead">电脑端 idh mcp 提供标准本机 stdio MCP，底层通过 idh.device/1 与手机端通信。下列为常用进程级能力示例；完整能力以 idh tools --bundle-id 与 get_capabilities 为准。</p>
-              <div class="docs__callout" data-i18n="docs.mcp.note">先调用 idh_list_processes / idh_list_capabilities 获取当前进程代际与 93 项真实能力。工具可能受变体、目标镜像和设备环境影响，网页示例不是运行时结果。</div>
+              <p data-i18n="docs.mcp.lead">idh mcp 对外只暴露 12 个长期稳定的工具，避免目标 App 重启导致客户端工具列表失效；底层按需调用手机端 95 项能力（82 项进程内 + 13 项设备级）。</p>
               <div class="mcp">
                 <ul class="mcp__list" id="mcp-list" role="tablist" aria-label="MCP 工具"></ul>
                 <div class="mcp__stage">
                   <div class="mcp__panelhead">
-                    <span class="mcp__name" id="mcp-name">get_capabilities</span>
+                    <span class="mcp__name" id="mcp-name">idh_quick_triage</span>
                     <span class="mcp__req" id="mcp-req"></span>
                   </div>
                   <p class="mcp__desc" id="mcp-desc"></p>
@@ -185,13 +188,13 @@ idh mcp</pre>
             </section>
 
             <section id="limits">
-              <h2 data-i18n="docs.limits.h2">边界与限制</h2>
-              <p data-i18n="docs.limits.lead">运行时观察能力有明确边界。把“没有看到”当成线索，而不是把它当成“绝对不存在”。</p>
+              <h2 data-i18n="docs.limits.h2">使用边界</h2>
+              <p data-i18n="docs.limits.lead">把工具能做和不能做的事提前说清楚，排查时少走弯路。</p>
               <ul class="prose-list">
-                <li data-i18n="docs.limits.l1">Hook 只覆盖实际可改写的导入符号、Objective-C 方法或已定位地址的原生函数；静态链接或自研网络栈（Cronet/QUIC/BoringSSL）需结合 get_capture_coverage 切换观察面。</li>
-                <li data-i18n="docs.limits.l2">脱壳只处理当前进程已加载的 App Bundle Mach-O；<code>PlugIns/*.appex</code> 等独立进程需要单独开启。</li>
-                <li data-i18n="docs.limits.l3">内存读取、xref 扫描与事件导出均有有界配额与分页限制；响应中的 coverage / confidence / truncated 字段必须一并判断。</li>
-                <li data-i18n="docs.limits.l4">目标进程崩溃或重启后会失效当前进程代际并明确返回 target_terminated，需要重新启动 App 并重新安装动态 Hook。</li>
+                <li data-i18n="docs.limits.l1">仅用于自有或已获明确授权的设备与应用，请勿将服务端口暴露到公网。</li>
+                <li data-i18n="docs.limits.l2">「没抓到事件」不等于「没有发生」：静态链接的加密库或自研网络栈可能绕开系统 API，需要再换 Hook 或轨迹分析切入。</li>
+                <li data-i18n="docs.limits.l3">脱壳只针对当前进程已加载的 Mach-O；扩展进程（PlugIns/*.appex）需要单独处理。</li>
+                <li data-i18n="docs.limits.l4">目标 App 重启或崩溃后，旧的进程句柄会失效，重新获取一次进程信息并按需重装动态 Hook 即可。</li>
               </ul>
             </section>
           </div>

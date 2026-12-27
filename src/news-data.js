@@ -383,4 +383,18 @@ No-crash is the floor: untrusted memory reads go through \`vm_read_overwrite\` o
     "content": "[Jailbreak v2.0.8 release notes](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.8) · [idh 2.1.0 on PyPI](https://pypi.org/project/ios-decrypt-hub/2.1.0/) · [5-Minute AI Agent Quickstart](https://github.com/decrypthub/IOSDecryptHub/blob/main/cli/QUICKSTART.md).\n\n### Device v2.0.7 – v2.0.8 highlights (contractVersion 4)\n\n- **WebKit XPC / AppEx isolation (v2.0.8)**: Blocks WebKit XPC and AppEx helper processes in the lightweight Loader and Mach IPC layer, preventing third-party browser networking processes from losing connectivity.\n- **VMP safe unwind & runtime hardening (v2.0.7)**: Adds bounds-checked `arm64_step_frame_safe` stack unwinding for VMP-protected frames, eliminates unsafe `objc_copyClassList()` full scans, and improves QBDI tracing, daemon alias normalization, and native `agentSeq` store filtering.\n\n### Desktop idh 2.1.0 highlights (in-repo `cli/`)\n\n- **Three new high-level MCP tools (10 stable CLI MCP tools total)**: Adds `idh_quick_triage` (one-shot read-only reconnaissance), `idh_read_memory_chain` (up to 8-hop pointer chains with ASLR `main+0x...` / `image+0x...` and ARM64e PAC stripping), and `idh_batch_operations` (sequential 1–16 domain calls per round-trip with per-step mutation gates).\n- **Single-process auto-resolve & schema hints**: `idh_call_operation` and `idh_process_snapshot` auto-bind when a single target is online (returning `_resolvedProcess`) and surface `expectedSchema` / `similarOperations` on errors; `idh` CLI is now maintained in-repo under [IOSDecryptHub/cli](https://github.com/decrypthub/IOSDecryptHub/tree/main/cli)."
   }
 },
+{
+  "slug": "v2-0-9-vmp-trace-and-idh-2-2-0",
+  "date": "2026-12-25",
+  "tag": "更新",
+  "tagEn": "Release",
+  "title": "IOSDecryptHub v2.0.9 & idh 2.2.0：VMP 级轨迹采集与离线分析",
+  "summary": "手机端补齐 QBDI 指令访存记录与检查点过滤，电脑端新增轨迹拉取与纯本地 VMP 离线分析引擎（共 12 个稳定 MCP 工具）。",
+  "content": "[越狱版 v2.0.9 发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9) · [idh 2.2.0（PyPI）](https://pypi.org/project/ios-decrypt-hub/2.2.0/)。在 Sileo 或 Zebra 刷新 `https://ios.decrypthub.com/` 即可升级完整 deb；电脑端执行 `pip install -U ios-decrypt-hub`。\n\n### 手机端 v2.0.9\n\n- **VMP 级 QBDI 轨迹**：支持记录指令真实访存（`record_mem`）、仅采样指定检查点 PC（`only_at_pcs`），`skip_insns` 上限提升至 500 万。\n- **检索与稳定性**：内存检索支持掩码避免自命中；大文件分片读取提速并优化高并发查询通道。\n\n### 电脑端 idh 2.2.0\n\n- 新增 `idh_pull_trace`（将完整轨迹落盘到本地 JSONL）与 `idh_analyze_trace`（本地识别 VMP 分发器/查表、反向污点切片与双轨迹对比），稳定 MCP 工具增至 12 个。",
+  "en": {
+    "title": "IOSDecryptHub v2.0.9 & idh 2.2.0: VMP-grade tracing and offline analysis",
+    "summary": "Device v2.0.9 adds QBDI memory-access recording and checkpoint filtering; desktop idh 2.2.0 adds local trace pulling and an offline VMP analyzer (12 stable MCP tools total).",
+    "content": "[Jailbreak v2.0.9 release notes](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9) · [idh 2.2.0 on PyPI](https://pypi.org/project/ios-decrypt-hub/2.2.0/). Refresh `https://ios.decrypthub.com/` in Sileo or Zebra to update the full deb, and run `pip install -U ios-decrypt-hub` on desktop.\n\n### Device v2.0.9\n\n- **VMP-grade QBDI traces**: Adds real memory-access capture (`record_mem`), checkpoint filtering (`only_at_pcs`), and raises `skip_insns` up to 5M.\n- **Search & reliability**: Adds masked memory scanning to avoid self-hits, faster chunked file reads, and smoother concurrent query handling.\n\n### Desktop idh 2.2.0\n\n- Adds `idh_pull_trace` (stream completed traces to local JSONL) and `idh_analyze_trace` (offline VMP dispatcher/LUT detection, backward taint slicing, and trace diffing), bringing `idh mcp` to 12 stable tools."
+  }
+},
 ];

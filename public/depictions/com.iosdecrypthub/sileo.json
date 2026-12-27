@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.9\n\n[ios.decrypthub.com](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9)\n\n面向 AI Agent 的 iOS 运行时取证与逆向分析平台：2.0.9（contractVersion 4）新增 QBDI VMP 级指令访存记录（record_mem）与检查点过滤（only_at_pcs / skip_insns 5M）、search_memory XOR 掩码检索消除自命中、capabilities.list 走 fast_read 通道与 45s 动态转发超时、dh_thunk 64 项集合展开防 HTTP Header 截断、read_file 1 MiB 提速与 objc_call 截断元信息；配套 CLI 2.2.0 新增 idh_pull_trace 与 PC 侧 VMP 离线分析引擎 idh_analyze_trace。"
+          "markdown": "## IOSDecryptHub 2.0.9\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.2.0）接入 Claude Code、Codex 或 Cursor。\n\n**2.0.9 更新重点**：增强 QBDI 指令访存记录与检查点过滤（最高 5M 跳过）、优化内存检索去自命中与大文件分片读取、提升查询通道稳定性；配套 CLI 2.2.0 新增本地轨迹拉取与离线 VMP 分析。"
         },
         {
           "class": "DepictionSeparatorView"
