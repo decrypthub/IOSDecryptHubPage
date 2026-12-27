@@ -110,6 +110,7 @@ export const DICT = {
     'docs.limits.l4': '目标 App 重启或崩溃后，旧的进程句柄会失效，重新获取一次进程信息并按需重装动态 Hook 即可。',
 
     'news.kicker': 'RESEARCH & RELEASES · 研究与动态',
+    'news.releases': '查看 GitHub 全部更新日志 ↗',
     'article.toc': '目录',
     'news.latest': '最新',
     'news.article': '文章',
@@ -231,6 +232,7 @@ export const DICT = {
     'docs.limits.l4': 'After an app restarts or crashes, old process handles expire—refresh the live process list and reinstall dynamic hooks as needed.',
 
     'news.kicker': 'RESEARCH & RELEASES',
+    'news.releases': 'View all changelogs on GitHub ↗',
     'article.toc': 'Contents',
     'news.latest': 'Latest',
     'news.article': 'Article',
