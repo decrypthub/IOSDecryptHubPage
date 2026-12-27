@@ -1,16 +1,16 @@
-// Shared release metadata and the 12 stable `idh mcp` tools (verified against IOSDecryptHub v2.0.9 + cli v2.2.0).
+// Shared release metadata and stable `idh mcp` tools (verified against IOSDecryptHub v2.1.0 + cli v2.3.0).
 
 export const JAILBREAK_RELEASE = {
-  version: '2.0.9',
-  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9',
+  version: '2.1.0',
+  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.1.0',
   packages: {
     rootless: {
-      filename: 'com.iosdecrypthub_2.0.9_rootless.deb',
-      sha256: '33a908d52cd88ef8c07303e6a213533f4e3dc70e9caf60de24d5ff493761556c',
+      filename: 'com.iosdecrypthub_2.1.0_rootless.deb',
+      sha256: 'ddc971fecbfa1b5bbcef05e9f8cbb0a0e9a9f0389031c75bdc9b400e7866030d',
     },
     roothide: {
-      filename: 'com.iosdecrypthub_2.0.9_roothide.deb',
-      sha256: '8d070dd1e2113ed9d39d121eb9298f6cbf846b7548fc993a841a8219da0e6a23',
+      filename: 'com.iosdecrypthub_2.1.0_roothide.deb',
+      sha256: '1133a2cc57752a336001556977adf46e780cf7c2a04bc9c099cf073f2ce055e9',
     },
   },
 };
@@ -45,10 +45,10 @@ export const MCP_TOOLS = [
   tool(
     'idh_list_capabilities',
     'read',
-    '查询设备当前真实可用的 95 项能力目录（82 项进程内 + 13 项设备级）与参数说明。',
-    'Inspects the live catalogue of 95 operations (82 in-process + 13 device-level) and their input schemas.',
+    '查询设备当前真实可用的 99 项能力目录（82 项进程内 + 17 项设备级含 4 项 Mode-0 零注入 Mach 观测）与参数说明。',
+    'Inspects the live catalogue of 99 operations (82 in-process + 17 device-level incl. 4 Mode-0 Mach observers) and their input schemas.',
     { names: ['query_events', 'hook_inline'], detail: 'full' },
-    { total: 95, operations: [{ name: 'query_events', readOnly: true }, { name: 'hook_inline', readOnly: false }] },
+    { total: 99, operations: [{ name: 'query_events', readOnly: true }, { name: 'hook_inline', readOnly: false }] },
   ),
   tool(
     'idh_call_operation',

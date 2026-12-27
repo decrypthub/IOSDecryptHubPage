@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.0.9\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.0.9)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.2.0）接入 Claude Code、Codex 或 Cursor。\n\n**2.0.9 更新重点**：增强 QBDI 指令访存记录与检查点过滤（最高 5M 跳过）、优化内存检索去自命中与大文件分片读取、提升查询通道稳定性；配套 CLI 2.2.0 新增本地轨迹拉取与离线 VMP 分析。"
+          "markdown": "## IOSDecryptHub 2.1.0\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.1.0)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.3.0）接入 Claude Code、Codex 或 Cursor。\n\n**2.1.0 更新重点**：新增 Mode-0 零注入根级 Mach 观测（`oop_memory_read`/`oop_scan_crypto`/`oop_sample_threads`/`oop_hw_watch`，总能力升至 99 项）、VMP `x30` 危险预检与全栈稳定性加固；配套 CLI 2.3.0 内置 9 项共享 PC 侧 VMP 静态/反汇编/Unicorn 仿真/Oracle 验真工具（共 21 个 MCP 工具）。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.0.9"
+          "text": "2.1.0"
         },
         {
           "class": "DepictionTableTextView",
