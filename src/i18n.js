@@ -33,7 +33,7 @@ export const DICT = {
     'oss.cases': 'Web / Android / iOS 逆向分析案例与可复现代码',
 
     'install.title': '立即接入',
-    'install.cli.short': 'AI Agent MCP 网关 · v2.3.0',
+    'install.cli.short': 'AI Agent MCP 网关 · v2.3.1',
     'install.jb.short': 'iOS 15+ · Rootless / RootHide',
     'install.docs.title': '文档与能力',
     'install.docs.short': '21 个 MCP 工具 · 99 项能力 · 7 套技能',
@@ -160,7 +160,7 @@ export const DICT = {
     'oss.cases': 'Reproducible Web / Android / iOS reverse-engineering case studies',
 
     'install.title': 'Connect',
-    'install.cli.short': 'AI Agent MCP Gateway · v2.3.0',
+    'install.cli.short': 'AI Agent MCP Gateway · v2.3.1',
     'install.jb.short': 'iOS 15+ · Rootless / RootHide',
     'install.docs.title': 'Docs & Tools',
     'install.docs.short': '21 MCP tools · 99 ops · 7 skills',
