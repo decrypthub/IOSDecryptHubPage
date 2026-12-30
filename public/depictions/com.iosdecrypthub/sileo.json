@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.1.1\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.1.1)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.3.1）接入 Claude Code、Codex 或 Cursor。\n\n**2.1.1 更新重点**：新增 palera1n Rootless 两级沙盒兼容 IPC（Mach Sandbox Extension + HMAC-SHA256 与内核四元组鉴权回环回退，修复 #29）、发版前原生审计修复与 `idhjd` 16 并发加固；配套 CLI 2.3.1 接入独立共享 `decrypthub-vmp-core 0.1.0` 引擎（共 21 个 MCP 工具）。"
+          "markdown": "## IOSDecryptHub 2.2.0\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.0)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.4.0）接入 Claude Code、Codex 或 Cursor。\n\n**2.2.0 更新重点**：全量落地 17 项 OLLVM/VMP 逆向深度修复（磁盘 `LC_DYLD_CHAINED_FIXUPS` Fishhook、ARM64e 39-bit PAC 硬件剥离、`oop_hw_watch` 单步重装与防崩排空、新增 `oop_list_images`/`oop_vm_regions` 使总能力升至 101 项、QBDI `compact`/`edges` 模式与全寄存器追踪、`__cfstring` 专扫、脱壳还原 Hook 字节、RootHide 可写 `ipc-bootstrap.conf` 与 HTTP/1.1 Keep-Alive）；配套 CLI 2.4.0 接入 `decrypthub-vmp-core>=0.2.0`（共 24 个稳定 MCP 工具）。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.1.1"
+          "text": "2.2.0"
         },
         {
           "class": "DepictionTableTextView",

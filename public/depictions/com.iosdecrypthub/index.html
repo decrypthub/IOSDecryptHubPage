@@ -20,7 +20,7 @@ p + p { margin-top: 8px; }
 </head>
 <body>
 <h1>IOSDecryptHub</h1>
-<p class="subtitle">v2.1.1</p>
+<p class="subtitle">v2.2.0</p>
 
 <div class="card">
 <a class="site" href="https://ios.decrypthub.com">ios.decrypthub.com →</a>
@@ -35,8 +35,8 @@ p + p { margin-top: 8px; }
 </div>
 
 <div class="card">
-<a class="site" href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.1.1">2.1.1 发布说明 →</a>
-<p>新增 palera1n Rootless 两级沙盒兼容 IPC（Mach Sandbox Extension + HMAC-SHA256 与内核四元组鉴权回环回退，修复 #29）、发版前原生审计修复与 <code>idhjd</code> 16 并发加固；配套电脑端 <code>idh 2.3.1</code> 接入独立共享 <code>decrypthub-vmp-core 0.1.0</code> 引擎（含 Mach-O <code>LC_DYLD_CHAINED_FIXUPS</code>、Darwin <code>svc #0x80</code> 与瞬态 AES 密钥捕获）。</p>
+<a class="site" href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.0">2.2.0 发布说明 →</a>
+<p>全量落地 OLLVM/VMP 逆向能力 17 项深度修复（磁盘 <code>LC_DYLD_CHAINED_FIXUPS</code> Fishhook、ARM64e 39-bit PAC 硬件剥离、<code>oop_hw_watch</code> 单步重装与防崩排空、新增 <code>oop_list_images</code>/<code>oop_vm_regions</code> 使总能力升至 101 项、QBDI <code>compact</code>/<code>edges</code> 与全寄存器追踪、<code>__cfstring</code> 引用扫描、脱壳自动还原 Hook 字节、RootHide 可写 <code>ipc-bootstrap.conf</code> 与 HTTP/1.1 Keep-Alive）；配套电脑端 <code>idh 2.4.0</code>（24 个稳定 MCP 工具，依赖 <code>decrypthub-vmp-core>=0.2.0</code>）。</p>
 <p>安装后打开桌面上的 IOSDecryptHub，开启目标 App 并重启即可。</p>
 </div>
 </body>
