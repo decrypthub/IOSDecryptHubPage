@@ -1,16 +1,16 @@
-// Shared release metadata and stable `idh mcp` tools (verified against IOSDecryptHub v2.2.0 + cli v2.4.0).
+// Shared release metadata and stable `idh mcp` tools (verified against IOSDecryptHub v2.2.1 + cli v2.4.1).
 
 export const JAILBREAK_RELEASE = {
-  version: '2.2.0',
-  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.0',
+  version: '2.2.1',
+  url: 'https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.1',
   packages: {
     rootless: {
-      filename: 'com.iosdecrypthub_2.2.0_rootless.deb',
-      sha256: 'ffa5ef054b580dcc073f0c5e53cc8a2d0e219c1be92c7e72f16cd6b302158738',
+      filename: 'com.iosdecrypthub_2.2.1_rootless.deb',
+      sha256: 'dcd4f598115433e088fb10eb5f59bdb9c460eb780c7d941808622b0f6a76cb8b',
     },
     roothide: {
-      filename: 'com.iosdecrypthub_2.2.0_roothide.deb',
-      sha256: 'd6c523862f1d32a01caf06dc2bbfbcf3471297c2f6d3b9baa0e1f36cd128c5fb',
+      filename: 'com.iosdecrypthub_2.2.1_roothide.deb',
+      sha256: '9f5181925081e2a6023f1ea8cab8ecb1bb03a8f2f2a676107262f138e238909d',
     },
   },
 };

@@ -20,7 +20,7 @@ p + p { margin-top: 8px; }
 </head>
 <body>
 <h1>IOSDecryptHub</h1>
-<p class="subtitle">v2.2.0</p>
+<p class="subtitle">v2.2.1</p>
 
 <div class="card">
 <a class="site" href="https://ios.decrypthub.com">ios.decrypthub.com →</a>
@@ -35,8 +35,8 @@ p + p { margin-top: 8px; }
 </div>
 
 <div class="card">
-<a class="site" href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.0">2.2.0 发布说明 →</a>
-<p>全量落地 OLLVM/VMP 逆向能力 17 项深度修复（磁盘 <code>LC_DYLD_CHAINED_FIXUPS</code> Fishhook、ARM64e 39-bit PAC 硬件剥离、<code>oop_hw_watch</code> 单步重装与防崩排空、新增 <code>oop_list_images</code>/<code>oop_vm_regions</code> 使总能力升至 101 项、QBDI <code>compact</code>/<code>edges</code> 与全寄存器追踪、<code>__cfstring</code> 引用扫描、脱壳自动还原 Hook 字节、RootHide 可写 <code>ipc-bootstrap.conf</code> 与 HTTP/1.1 Keep-Alive）；配套电脑端 <code>idh 2.4.0</code>（24 个稳定 MCP 工具，依赖 <code>decrypthub-vmp-core>=0.2.0</code>）。</p>
+<a class="site" href="https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.1">2.2.1 发布说明 →</a>
+<p>根治 ARM64e 硬件断点/观察点 <code>oop_hw_watch</code> 三层崩溃（MIG 4B 对齐、内核 <code>thread_id</code>、XNU <code>cpu_user_debug</code> 缓存失效）；<code>Filter.plist</code> 扩充 <code>com.apple.Foundation</code> 兼容 Unity 延迟加载 <code>UIKit</code> 应用并新增零侵入离线注入诊断；<code>relaunch_app</code> 移出 <code>stateQueue</code>、严格 u64 地址校验、ARM64e PAC 剥离、<code>dh_thunk</code> 改写一致性与 <code>qbdi_trace</code> 统一 <code>x0_x30</code>；配套电脑端 <code>idh 2.4.1</code>（依赖 <code>decrypthub-vmp-core>=0.8.2</code>，修复双重 <code>allow_mutation</code>、Keep-Alive 防误重试与 &gt;256 KiB 分块拉取）。</p>
 <p>安装后打开桌面上的 IOSDecryptHub，开启目标 App 并重启即可。</p>
 </div>
 </body>

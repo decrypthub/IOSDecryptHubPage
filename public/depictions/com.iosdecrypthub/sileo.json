@@ -8,7 +8,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## IOSDecryptHub 2.2.0\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.0)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.4.0）接入 Claude Code、Codex 或 Cursor。\n\n**2.2.0 更新重点**：全量落地 17 项 OLLVM/VMP 逆向深度修复（磁盘 `LC_DYLD_CHAINED_FIXUPS` Fishhook、ARM64e 39-bit PAC 硬件剥离、`oop_hw_watch` 单步重装与防崩排空、新增 `oop_list_images`/`oop_vm_regions` 使总能力升至 101 项、QBDI `compact`/`edges` 模式与全寄存器追踪、`__cfstring` 专扫、脱壳还原 Hook 字节、RootHide 可写 `ipc-bootstrap.conf` 与 HTTP/1.1 Keep-Alive）；配套 CLI 2.4.0 接入 `decrypthub-vmp-core>=0.2.0`（共 24 个稳定 MCP 工具）。"
+          "markdown": "## IOSDecryptHub 2.2.1\n\n[官网与文档](https://ios.decrypthub.com) · [发布说明](https://github.com/decrypthub/IOSDecryptHub/releases/tag/v2.2.1)\n\n面向 AI Agent 的 iOS 越狱运行时分析工具。装好后在桌面打开 IOSDecryptHub 勾选目标 App 并重启，再通过电脑端 `idh`（v2.4.1）接入 Claude Code、Codex 或 Cursor。\n\n**2.2.1 更新重点**：根治 ARM64e `oop_hw_watch` 硬件断点/观察点三层崩溃（MIG 4B 对齐、内核 `thread_id`、XNU `cpu_user_debug` 缓存失效）；`Filter.plist` 扩充 `com.apple.Foundation` 兼容 Unity 延迟加载 `UIKit` 应用并新增零侵入离线注入诊断；`relaunch_app` 移出 `stateQueue`、严格 u64 校验、ARM64e PAC 剥离、`dh_thunk` 改写一致性与 `qbdi_trace` 统一 `x0_x30`；配套 CLI 2.4.1 依赖 `decrypthub-vmp-core>=0.8.2`。"
         },
         {
           "class": "DepictionSeparatorView"
@@ -16,7 +16,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "版本",
-          "text": "2.2.0"
+          "text": "2.2.1"
         },
         {
           "class": "DepictionTableTextView",
